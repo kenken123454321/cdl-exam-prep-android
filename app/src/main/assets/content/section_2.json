@@ -1,0 +1,1223 @@
+{
+  "section": {
+    "id": "S2",
+    "number": 2,
+    "titleJa": "Google Cloud によるデータ トランスフォーメーションの探求",
+    "titleEn": "Exploring Data Transformation with Google Cloud",
+    "shortTitleJa": "データ変革",
+    "weightPercent": 18,
+    "mockQuestionCount": 9,
+    "summaryJa": "データのビジネス価値と種類、データサプライチェーン、ガバナンスとオープン性を起点に、Cloud Storage・各種データベース・BigQueryの選定基準、Lookerによる可視化、リアルタイムストリーミング基盤を学びます。",
+    "colorHex": "#00897B"
+  },
+  "lessons": [
+    {
+      "id": "S2_L1",
+      "sectionId": "S2",
+      "order": 1,
+      "title": "データの価値・分類・データサプライチェーン",
+      "estimatedMinutes": 6,
+      "overview": "AI時代においてデータは最も重要な経営資産です。本レッスンでは、データベース・データウェアハウス・データレイクの役割の違い、提供元や構造別のデータ分類、データサプライチェーンの6段階、そしてサイロを解消するためのガバナンスとオープン性を学びます。",
+      "keyPoints": [
+        {
+          "heading": "データのビジネス価値と競争優位性",
+          "body": "蓄積された顧客行動・販売履歴・IoTセンサー・業務ログなどのデータは、意思決定の精度を高め、パーソナライズされた顧客体験や新サービスの創出、業務効率化・不正検知を可能にします。特にAI・エージェント型AIの性能は「質の高い自社データにアクセスできるか」で大きく左右されます。"
+        },
+        {
+          "heading": "データベース vs データウェアハウス vs データレイク",
+          "body": "データベース（DB）はECの注文処理や在庫更新など日々のトランザクション（OLTP）を高速・正確に処理する基盤です。データウェアハウス（DWH）は複数DBから集めた構造化データを統合し、大規模な集計・BI分析（OLAP）を行う基盤です。データレイクは画像・動画・音声・ログなどの生データ（非構造化含む）を加工前のまま安価に大量保存し、将来のAI学習や多様な分析に備える基盤です。"
+        },
+        {
+          "heading": "データの提供元分類（1st / 2nd / 3rd パーティ）",
+          "body": "1st パーティデータは自社が直接顧客から収集するデータ（購買履歴・アプリ利用ログ等）で信頼性と独自性が高い資産です。2nd パーティデータは提携パートナー企業から共有される相手方の1stパーティデータです。3rd パーティデータは調査会社やデータブローカー等から購入する外部データ（市場統計・天候・人口動態等）で、自社分析の視野を広げるのに役立ちます。"
+        },
+        {
+          "heading": "データ構造の分類（構造化・半構造化・非構造化）",
+          "body": "構造化データは表形式（行と列）で整理され、SQL等で容易に検索・集計できます（例：売上明細、顧客マスタ）。半構造化データは厳密な表ではないがタグやキーで一定の階層構造を持ちます（例：JSON、XML、ログファイル）。非構造化データは決まった形式を持たないデータ（例：画像、動画、音声通話、PDF文書、SNS投稿）で、企業データの大部分を占めます。"
+        },
+        {
+          "heading": "データサプライチェーンの6段階",
+          "body": "データは価値を生むまでに「①データ生成（Genesis）→ ②収集（Collection）→ ③処理・加工（Processing）→ ④保存（Storage）→ ⑤分析（Analysis）→ ⑥活用・活性化（Activation）」の6段階を経ます。単なる保存で終わらせず、ダッシュボード表示・マーケティング配信・AI推論など実際の業務アクション（活用）までつなげて初めてビジネス価値が生まれます。"
+        },
+        {
+          "heading": "データガバナンスとオープン性によるサイロ解消",
+          "body": "部門ごとにデータが分断された「データ サイロ」は、全社的な分析やAI活用を妨げます。データガバナンスにより、誰がどのデータへアクセスできるか、品質・プライバシー・保持期間をどう守るかを統一ルールで管理します。さらにApache IcebergやParquetのようなオープンフォーマットと相互運用性を採用することで、特定製品へのベンダー ロックインを防ぎ、複数エンジンから同じデータを安全に活用できます。"
+        }
+      ],
+      "comparisonTable": {
+        "title": "データベース・データウェアハウス・データレイクの比較",
+        "headers": [
+          "基盤の種別",
+          "主なデータ形式",
+          "代表的な目的",
+          "Google Cloud 製品"
+        ],
+        "rows": [
+          [
+            "データベース（DB）",
+            "構造化・半構造化（JSON等）",
+            "日々の取引・更新処理（OLTP）",
+            "Cloud SQL、AlloyDB、Spanner、Firestore"
+          ],
+          [
+            "データウェアハウス（DWH）",
+            "整理された構造化データ中心",
+            "大規模集計・経営分析・BI（OLAP）",
+            "BigQuery"
+          ],
+          [
+            "データレイク",
+            "非構造化含むあらゆる生データ",
+            "長期保管・AI学習・探索的分析",
+            "Cloud Storage"
+          ]
+        ]
+      },
+      "examTips": [
+        "画像・音声・動画・PDFなどの「非構造化データ」をそのまま低コストに保存したい要件ではデータレイク（Cloud Storage）を選びます。",
+        "「他社と業務提携して共有されたデータ」は2ndパーティ、「市場レポートなど外部から購入したデータ」は3rdパーティです。",
+        "データサプライチェーンでは、最後に「活用（Activation：顧客体験や業務判断への反映）」があることが重要です。",
+        "データサイロの解消とロックイン回避には、統合ガバナンスとオープンフォーマット（オープン性・相互運用性）の両立がカギになります。"
+      ],
+      "keyTerms": [
+        "構造化データ",
+        "半構造化データ",
+        "非構造化データ",
+        "1st / 2nd / 3rd パーティ データ",
+        "データ ウェアハウス",
+        "データ レイク",
+        "データ サイロ",
+        "データ ガバナンス"
+      ]
+    },
+    {
+      "id": "S2_L2",
+      "sectionId": "S2",
+      "order": 2,
+      "title": "ストレージとデータベースの選定・モダナイゼーション",
+      "estimatedMinutes": 7,
+      "overview": "Google Cloudには多様なストレージとデータベースが用意されており、試験ではシナリオに応じた的確な製品選定が頻出します。本レッスンでは、Cloud Storageのクラス設計、リレーショナル／NoSQLの選び方、BigQueryの位置づけ、そしてDB移行・モダナイゼーションの考え方を整理します。",
+      "keyPoints": [
+        {
+          "heading": "Cloud Storage の4つのストレージクラスと Autoclass",
+          "body": "Cloud Storageは、画像・動画・バックアップ・データレイク向けの耐久性に優れたオブジェクトストレージです。アクセス頻度と最低保存期間に応じて、①Standard（頻繁にアクセス・最低保存期間なし）、②Nearline（月1回未満・最低30日）、③Coldline（四半期に1回未満・最低90日）、④Archive（年1回未満の長期保存・最低365日）の4クラスから選択できます。取り出し速度と耐久性は全クラスで高水準ですが、低価格クラスほど早期削除やアクセス時の課金条件が厳しくなります。アクセス頻度が予測しにくい場合は、利用状況に応じて自動で最適クラスへ切り替える機能「Autoclass」を使うと運用手間をかけずコストを最適化できます。"
+        },
+        {
+          "heading": "リレーショナルDBの選定：Cloud SQL・AlloyDB・Spanner",
+          "body": "表形式・トランザクション整合性・SQLが求められる場合に使用します。Cloud SQLはMySQL / PostgreSQL / SQL Server対応のフルマネージドDBで既存アプリ移行に最適です。AlloyDB for PostgreSQLはPostgreSQL完全互換でありながら標準より大幅に高速な処理・分析性能を備えたエンタープライズ向けDBです。Spannerは世界規模の水平スケーリング・99.999%の高可用性・強い一貫性を両立し、グローバルな金融・EC基盤に最適です。"
+        },
+        {
+          "heading": "非リレーショナル（NoSQL）DBの選定：Firestore・Bigtable",
+          "body": "柔軟なスキーマや超大規模・低遅延の読み書きに適します。Firestoreはドキュメント型のサーバーレスNoSQL DBで、モバイル・Webアプリ開発やリアルタイム同期、オフライン対応に優れています。Bigtableはワイドカラム型の超大規模NoSQL DBで、ペタバイト級のIoTセンサーデータ・時系列ログ・広告配信・不正検知など、超高スループット・ミリ秒単位の応答が求められる用途に向いています。"
+        },
+        {
+          "heading": "BigQuery：サーバーレス データウェアハウス",
+          "body": "BigQueryはペタバイト級の構造化・半構造化データをインフラ管理なしで高速にSQL分析できるデータウェアハウスです。ストレージとコンピュートが分離されており、必要な分だけ自動スケールします。データレイク上のファイル連携や、SQLから直接機械学習を実行するBigQuery MLなど、分析とAIの統合拠点として機能します。"
+        },
+        {
+          "heading": "SQL vs NoSQL・オブジェクトストレージの見極め",
+          "body": "厳密な整合性（会計・予約・在庫）と複雑な結合クエリが必要ならリレーショナル（SQL）、柔軟なデータ構造やモバイル同期・超高速キー値アクセスが必要ならNoSQL、動画・PDF・音声・バックアップなどの非構造化ファイルを丸ごと保管するならオブジェクトストレージ（Cloud Storage）を選びます。大規模分析・集計（OLAP）はDBではなくBigQueryの役割です。"
+        },
+        {
+          "heading": "データベース移行とモダナイゼーションのアプローチ",
+          "body": "オンプレミスDBのクラウド移行には主に3つの戦略があります。①リフト＆シフト（VM上のDBをそのままIaaSへ移行して早期脱却）、②リプラットフォーム／マネージド化（既存エンジンを維持しCloud SQL等へ移して運用負荷を削減）、③リファクタリング／モダナイゼーション（グローバル拡張が必要な基幹DBをSpannerへ刷新、PostgreSQLをAlloyDBへ高速化など、クラウドネイティブな構造へ進化）です。"
+        }
+      ],
+      "comparisonTable": {
+        "title": "Google Cloud ストレージ・データベース選定マトリクス",
+        "headers": [
+          "製品名",
+          "分類",
+          "主な特徴",
+          "適したユースケース"
+        ],
+        "rows": [
+          [
+            "Cloud Storage",
+            "オブジェクト",
+            "非構造化対応・Autoclassで自動最適化",
+            "画像/動画配信、バックアップ、データレイク"
+          ],
+          [
+            "Cloud SQL",
+            "RDB（SQL）",
+            "MySQL/PostgreSQL/SQL Serverのマネージド版",
+            "既存業務DBのクラウド移行、中〜大規模Web"
+          ],
+          [
+            "AlloyDB",
+            "RDB（SQL）",
+            "PostgreSQL互換で超高速トランザクション＆分析",
+            "性能要件の厳しい基幹PostgreSQLモダナイズ"
+          ],
+          [
+            "Spanner",
+            "分散RDB（SQL）",
+            "世界規模の水平拡張・強整合性・99.999%",
+            "グローバル決済・在庫・大規模SaaS基幹"
+          ],
+          [
+            "Firestore",
+            "NoSQL（ドキュメント）",
+            "リアルタイム同期・サーバーレス・オフライン対応",
+            "モバイル/Webアプリ、ユーザープロファイル"
+          ],
+          [
+            "Bigtable",
+            "NoSQL（ワイドカラム）",
+            "ペタバイト級・超低遅延・高スループット",
+            "IoT時系列データ、ログ監視、広告/金融分析"
+          ],
+          [
+            "BigQuery",
+            "DWH（SQL）",
+            "サーバーレス・大規模集計とAI統合",
+            "全社BI分析、売上レポート、データ基盤"
+          ]
+        ]
+      },
+      "examTips": [
+        "「世界規模で強い整合性と無停止の水平スケールが必要」→Spanner。「既存のPostgreSQLを高性能化したい」→AlloyDB。",
+        "「IoTセンサーや時系列データを秒間何十万件も高速に書き込む」→Bigtable。「モバイルアプリのリアルタイム同期」→Firestore。",
+        "「アクセス頻度が読めない長期ファイル」→Cloud Storage Autoclass。「法令対応で年1回未満しか開かない」→Archiveクラス。",
+        "日々の注文登録などのトランザクション処理にはOLTP向けDB、過去数年分の全社売上分析にはBigQueryと明確に分けましょう。"
+      ],
+      "keyTerms": [
+        "Cloud Storage",
+        "Autoclass",
+        "Cloud SQL",
+        "AlloyDB",
+        "Spanner",
+        "Firestore",
+        "Bigtable",
+        "BigQuery"
+      ]
+    },
+    {
+      "id": "S2_L3",
+      "sectionId": "S2",
+      "order": 3,
+      "title": "BI・Looker とリアルタイム分析パイプライン",
+      "estimatedMinutes": 5,
+      "overview": "データを貯めるだけでなく、現場の誰もがリアルタイムに理解・行動できるようにすることがデータ変革のゴールです。本レッスンでは、Lookerによるデータ民主化、BigQueryとの連携、そしてPub/Sub・Dataflow・Managed Service for Apache Sparkを使ったデータパイプラインを学びます。",
+      "keyPoints": [
+        {
+          "heading": "Looker によるデータアクセスの民主化",
+          "body": "LookerはGoogle Cloudのビジネス インテリジェンス（BI）プラットフォームです。共通の指標定義（例：「純売上高」「解約率」の計算式）を一元管理するセマンティックレイヤーにより、エンジニア以外のビジネス部門でもSQLを書かずに信頼性の高いデータを検索・可視化できます。部門ごとに集計結果が食い違う問題を防ぎ、データアクセスの民主化を実現します。"
+        },
+        {
+          "heading": "BigQuery × Looker が作るリアルタイム意思決定と業務ワークフロー",
+          "body": "BigQueryを裏側の高速分析エンジンにし、Lookerをフロントの可視化・共有層に据えることで、最新データに基づくリアルタイムダッシュボードを構築できます。さらにLookerは単なるグラフ表示にとどまらず、自社アプリへの組み込み（エンベデッド分析）や、異常値を検知した際のSlack/メール通知など業務ワークフローへの直接組み込み（活性化）を可能にします。"
+        },
+        {
+          "heading": "リアルタイム ストリーミング分析の重要性",
+          "body": "従来のバッチ処理（例：毎晩まとめて前日分を集計）は翌朝の判断には間に合いますが、クレジットカードの不正検知、ECのリアルタイム在庫調整、工場設備の異常予知、配送ルート最適化では「数時間後の気づき」では遅すぎます。発生と同時にデータを処理するストリーミング分析によって、今起きている事象へ即座に対処できます。"
+        },
+        {
+          "heading": "Pub/Sub と Dataflow の役割",
+          "body": "Pub/Subは、IoT機器・アプリ・業務システムなどから毎秒発生する大量のイベントメッセージを非同期かつ確実に受け取り、後続処理へ配信するメッセージング基盤です。DataflowはApache Beamベースのフルマネージド処理基盤で、バッチ処理とストリーミング処理の両方を単一コードで扱い、データの変換・加工・異常フィルタリングを行いながらBigQueryやCloud Storageへ流し込めます。"
+        },
+        {
+          "heading": "Managed Service for Apache Spark（旧 Dataproc）の使い分け",
+          "body": "Managed Service for Apache Spark（旧称 Dataproc）は、Apache SparkやHadoop、FlinkなどのオープンソースBig Dataエコシステムをフルマネージド（サーバーレスまたはクラスタ管理）で実行するサービスです。オンプレミスに既存のSpark / Hadoop資産を持つ企業の迅速なクラウド移行や、オープンソースのETL／データサイエンス処理に最適です。"
+        }
+      ],
+      "comparisonTable": {
+        "title": "データパイプライン・BI 製品の役割と使い分け",
+        "headers": [
+          "製品名",
+          "パイプライン上の役割",
+          "処理方式",
+          "主なユースケース"
+        ],
+        "rows": [
+          [
+            "Pub/Sub",
+            "イベント取り込み・配信",
+            "リアルタイム（非同期）",
+            "IoTログやクリックイベントの緩衝・中継"
+          ],
+          [
+            "Dataflow",
+            "データ変換・加工（ETL/ELT）",
+            "ストリーミング＆バッチ",
+            "リアルタイム集計、クレンジング、BigQuery投入"
+          ],
+          [
+            "Managed Service for Apache Spark",
+            "OSS分散処理基盤の実行",
+            "バッチ＆ストリーミング",
+            "既存Spark/Hadoop資産の移行・大規模ETL"
+          ],
+          [
+            "Looker",
+            "可視化・指標統一・業務連携",
+            "インタラクティブBI",
+            "全社ダッシュボード、埋め込み分析、アラート連携"
+          ]
+        ]
+      },
+      "examTips": [
+        "リアルタイム処理の王道パターンは「Pub/Sub（取り込み）→ Dataflow（変換・加工）→ BigQuery（分析保存）→ Looker（可視化・通知）」です。",
+        "「既存のSparkやHadoopジョブを最小限の変更でクラウド移行したい」というキーワードが出たら Managed Service for Apache Spark（旧 Dataproc）です。",
+        "「営業部門と経理部門で同じKPIの定義がバラバラ」「SQLなしで誰でも正しく分析したい」は Looker の典型シナリオです。",
+        "不正検知・工場設備の即時停止・リアルタイムレコメンドには、夜間バッチではなくストリーミング分析が必要です。"
+      ],
+      "keyTerms": [
+        "Looker",
+        "データの民主化",
+        "バッチ処理",
+        "ストリーミング分析",
+        "Pub/Sub",
+        "Dataflow",
+        "Managed Service for Apache Spark"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "S2_FC01",
+      "sectionId": "S2",
+      "category": "データ分類",
+      "front": "構造化・半構造化・非構造化データ",
+      "subtitle": "Structured / Semi-structured / Unstructured",
+      "back": "表形式（売上明細など）が構造化、JSON/XML/ログなど一定のタグ構造を持つものが半構造化、画像・動画・音声・PDF文書など定型がないものが非構造化データ。",
+      "examHint": "非構造化データは保存先にCloud Storage、AIでの解析にはGeminiや事前学習済みAPIを組み合わせる流れが定番。"
+    },
+    {
+      "id": "S2_FC02",
+      "sectionId": "S2",
+      "category": "データ分類",
+      "front": "1st / 2nd / 3rd パーティ データ",
+      "subtitle": "Data Ownership Categories",
+      "back": "1stは自社収集データ、2ndは提携先と共有するパートナーのデータ、3rdは外部事業者から購入する市場・統計等のデータ。",
+      "examHint": "独自性と信頼性が最も高いのは1stパーティデータ。分析の補完に2nd/3rdパーティを掛け合わせる。"
+    },
+    {
+      "id": "S2_FC03",
+      "sectionId": "S2",
+      "category": "アーキテクチャ",
+      "front": "データ サプライ チェーン",
+      "subtitle": "Data Supply Chain (6 Stages)",
+      "back": "①生成 → ②収集 → ③処理 → ④保存 → ⑤分析 → ⑥活用（Activation）の一連の流れ。データを保存して終わりにせず、業務アクションや顧客価値につなげる。",
+      "examHint": "6段階の順序と、最終ゴールが「活用（意思決定・自動化・顧客体験向上）」である点を押さえる。"
+    },
+    {
+      "id": "S2_FC04",
+      "sectionId": "S2",
+      "category": "ガバナンス",
+      "front": "データ ガバナンスとサイロ解消",
+      "subtitle": "Data Governance & Openness",
+      "back": "部門ごとのデータ分断（サイロ）を防ぎ、アクセス制御・品質・プライバシー・法令遵守を統一管理する仕組み。オープンフォーマットによりロックインも回避する。",
+      "examHint": "「各部門で別々にデータを管理し整合性がない」課題には統合データ基盤とデータガバナンスで対処する。"
+    },
+    {
+      "id": "S2_FC05",
+      "sectionId": "S2",
+      "category": "ストレージ",
+      "front": "Cloud Storage ストレージクラス",
+      "subtitle": "Standard / Nearline / Coldline / Archive / Autoclass",
+      "back": "アクセス頻度に応じStandard（頻繁）、Nearline（月1未満）、Coldline（四半期1未満）、Archive（年1未満）を使い分け。頻度が不明ならAutoclassで自動最適化する。",
+      "examHint": "耐久性と取り出し速度は全クラス共通で高水準。差は「保存単価」と「アクセス時・最低保存期間の課金条件」。"
+    },
+    {
+      "id": "S2_FC06",
+      "sectionId": "S2",
+      "category": "RDB",
+      "front": "Cloud SQL",
+      "subtitle": "Managed Relational Database",
+      "back": "MySQL・PostgreSQL・SQL Serverをフルマネージドで提供するリレーショナルDB。パッチ適用・バックアップ・高可用性構成の運用負荷を軽減できる。",
+      "examHint": "既存の一般的なRDBアプリを最小限の変更でマネージド化したい場合（リプラットフォーム）の第一候補。"
+    },
+    {
+      "id": "S2_FC07",
+      "sectionId": "S2",
+      "category": "RDB",
+      "front": "AlloyDB for PostgreSQL",
+      "subtitle": "Enterprise PostgreSQL-Compatible DB",
+      "back": "PostgreSQL完全互換のエンタープライズ向けマネージドDB。従来のPostgreSQLより高速なトランザクション処理とハイブリッドな分析性能を両立する。",
+      "examHint": "「既存PostgreSQL互換性を保ちつつ、大規模・高負荷ワークロードの性能を大幅に引き上げたい」が合図。"
+    },
+    {
+      "id": "S2_FC08",
+      "sectionId": "S2",
+      "category": "RDB",
+      "front": "Spanner",
+      "subtitle": "Globally Distributed Relational DB",
+      "back": "世界規模での水平スケーリング、強い一貫性、SQLサポート、最大99.999%の可用性を兼ね備えたフルマネージド分散リレーショナルDB。",
+      "examHint": "「グローバル規模」「無停止・高可用性」「金融レベルの強整合性」が揃ったら迷わずSpanner。"
+    },
+    {
+      "id": "S2_FC09",
+      "sectionId": "S2",
+      "category": "NoSQL",
+      "front": "Firestore",
+      "subtitle": "Serverless Document Database",
+      "back": "モバイル・Webアプリ開発向けのサーバーレスNoSQLドキュメントDB。リアルタイム同期・オフライン対応・柔軟なスキーマが特長。",
+      "examHint": "チャットアプリ、ECカート、ゲームの状態同期、モバイルアプリのデータ保存で頻出。"
+    },
+    {
+      "id": "S2_FC10",
+      "sectionId": "S2",
+      "category": "NoSQL",
+      "front": "Bigtable",
+      "subtitle": "Wide-Column NoSQL Database",
+      "back": "ペタバイト級のデータに対してミリ秒未満の超低遅延・超高スループットを実現するフルマネージドNoSQL DB。",
+      "examHint": "IoTセンサー、金融ティッカー、大規模時系列データ、クリックストリームの高速読み書きに最適。"
+    },
+    {
+      "id": "S2_FC11",
+      "sectionId": "S2",
+      "category": "DWH・BI",
+      "front": "BigQuery × Looker",
+      "subtitle": "Serverless DWH & Modern BI",
+      "back": "BigQueryでペタバイト級の統合データを高速分析し、Lookerで指標定義を統一してリアルタイムダッシュボードや業務ワークフローへ共有・自動連携する。",
+      "examHint": "BigQueryは分析エンジン（保存・集計）、Lookerはデータの民主化・可視化・アラート連携を担う。"
+    },
+    {
+      "id": "S2_FC12",
+      "sectionId": "S2",
+      "category": "パイプライン",
+      "front": "Pub/Sub・Dataflow・Managed Service for Apache Spark",
+      "subtitle": "Ingestion & Processing Services",
+      "back": "Pub/Subは大量イベントの非同期取り込み、Dataflowはバッチ／ストリーミング統合加工、Managed Service for Apache Spark（旧Dataproc）はOSS Spark/Hadoop処理基盤。",
+      "examHint": "「イベント収集＝Pub/Sub」「ストリーミング変換＝Dataflow」「既存Spark資産の移行＝Managed Service for Apache Spark」。"
+    },
+    {
+      "id": "S2_FC13",
+      "sectionId": "S2",
+      "category": "ストレージ",
+      "front": "Cloud Storage の最低保存期間と課金注意点",
+      "subtitle": "30 / 90 / 365 Days Minimum Duration",
+      "back": "Standardは最低保存期間なし。Nearlineは30日、Coldlineは90日、Archiveは365日。全クラスで高耐久性・即時アクセスは共通だが、頻繁に取り出すと取得料金や早期削除費用で割高になる。",
+      "examHint": "「四半期に1回だけ参照・90日以上保管」はColdline、「すぐ削除する一時ファイル」はStandardを選ぶ。"
+    },
+    {
+      "id": "S2_FC14",
+      "sectionId": "S2",
+      "category": "RDB",
+      "front": "Cloud SQL vs AlloyDB vs Spanner",
+      "subtitle": "Choosing Google Cloud RDBs",
+      "back": "一般的な既存MySQL/PostgreSQL/SQL Serverのマネージド移行はCloud SQL。PostgreSQL完全互換で超高速OLTP＆分析性能が必要ならAlloyDB。世界規模の水平拡張・強整合性・最大99.999%可用性ならSpanner。",
+      "examHint": "「PostgreSQL互換＋性能限界突破」＝AlloyDB、「大陸跨ぎの二重予約防止・強整合性」＝Spanner。"
+    },
+    {
+      "id": "S2_FC15",
+      "sectionId": "S2",
+      "category": "DWH・DB",
+      "front": "OLTP（運用DB）vs OLAP（BigQuery）",
+      "subtitle": "Transactional vs. Analytical Workloads",
+      "back": "注文確定や在庫引当など多数の少容量読み書き・即時更新（OLTP）はCloud SQL/AlloyDB/Spanner等のDB。過去数年分の大規模集計・トレンド分析・BI（OLAP）はBigQuery。",
+      "examHint": "「決済処理そのもの」にBigQueryを使ったり、「全社横断の大規模BI集計」をCloud SQLで回す構成は典型的な誤答。"
+    },
+    {
+      "id": "S2_FC16",
+      "sectionId": "S2",
+      "category": "パイプライン",
+      "front": "バッチ処理 vs ストリーミング処理",
+      "subtitle": "Scheduled Bulk vs. Continuous Real-Time",
+      "back": "バッチ処理は一定期間分をまとめて定期実行（月次決算・日次レポート）。ストリーミング処理はデータ発生と同時に連続処理（不正検知・IoT異常予知）。Dataflowは両方を単一モデルで統合可能。",
+      "examHint": "「即座に異常を検知・自動ブロック」はストリーミング、「月末にまとめて請求書生成」はコスト効率の良いバッチ。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "S2_Q01",
+      "sectionId": "S2",
+      "topicTag": "2.1 データの種類",
+      "difficulty": "BASIC",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "ある小売企業が、自社ECサイトの購買履歴に加えて、業務提携した配送パートナー企業から共有される配送完了データ、さらに調査会社から購入した地域別人口統計データを分析に活用しようとしています。これら3つのデータの正しい分類順はどれですか？",
+      "options": [
+        "3rdパーティ → 1stパーティ → 2ndパーティ",
+        "1stパーティ → 2ndパーティ → 3rdパーティ",
+        "非構造化 → 半構造化 → 構造化",
+        "2ndパーティ → 3rdパーティ → 1stパーティ"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanation": "自社が直接収集した購買履歴は1stパーティ、提携パートナー企業から共有されたデータは2ndパーティ、外部の調査会社等から購入したデータは3rdパーティデータに分類されます。",
+      "optionExplanations": [
+        "不正解：自社収集データと購入データの順序が逆になっています。",
+        "正解：自社直接＝1st、提携先共有＝2nd、外部購入＝3rdの分類が正確です。",
+        "不正解：これらはデータ構造による分類であり、提供元による分類ではありません。",
+        "不正解：提供元の定義がすべて入れ替わっています。"
+      ],
+      "relatedLessonId": "S2_L1"
+    },
+    {
+      "id": "S2_Q02",
+      "sectionId": "S2",
+      "topicTag": "2.2 Cloud Storage クラス",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "医療機関が、法令により10年間の保存が義務付けられている過去の手術映像アーカイブをクラウドへ保管したいと考えています。データを取り出す頻度は年に1回未満の見込みで、長期保存コストを最小限に抑えたい場合、最適なCloud Storageクラスはどれですか？",
+      "options": [
+        "Archive ストレージクラス",
+        "Standard ストレージクラス",
+        "Nearline ストレージクラス",
+        "Bigtable 時系列クラス"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanation": "年1回未満しかアクセスしない長期保管・コンプライアンス用途には、最も保存単価の安いArchiveストレージクラスが最適です。高い耐久性を維持したままコストを大幅に抑えられます。",
+      "optionExplanations": [
+        "正解：Archiveは年1回未満アクセスの法令対応・バックアップなど超長期保管に最適化されています。",
+        "不正解：Standardは頻繁にアクセスされるホットデータ向けであり、長期アーカイブでは割高になります。",
+        "不正解：Nearlineは月1回未満アクセス向けで、年1回未満ならArchiveの方が経済的です。",
+        "不正解：Bigtableは低遅延NoSQLデータベースであり、映像アーカイブ用のオブジェクトストレージではありません。"
+      ],
+      "relatedLessonId": "S2_L2"
+    },
+    {
+      "id": "S2_Q03",
+      "sectionId": "S2",
+      "topicTag": "2.2 データベース選定",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "グローバルに展開する決済サービス企業が、北米・欧州・アジアの複数リージョンから同時に行われる取引データを扱う新しい基幹データベースを必要としています。SQLでの取引処理、世界規模での水平スケーリング、強い一貫性、そして最大99.999%の可用性が必須条件です。最適な製品はどれですか？",
+      "options": [
+        "Cloud Storage",
+        "Cloud SQL（単一リージョン）",
+        "Spanner",
+        "Managed Service for Apache Spark"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanation": "Spannerは、リレーショナルDBの強整合性・SQLサポートと、NoSQLのような世界規模の水平スケーリングおよび最大99.999%の超高可用性を両立する唯一のフルマネージド分散DBです。",
+      "optionExplanations": [
+        "不正解：Cloud Storageはオブジェクトストレージであり、SQLによるトランザクション決済DBではありません。",
+        "不正解：単一リージョンのCloud SQLは、複数大陸にまたがる水平スケーリングや99.999%可用性の要件を満たしません。",
+        "正解：グローバル規模・強整合性・SQL・水平拡張・99.999%可用性という要件はSpannerの独壇場です。",
+        "不正解：Managed Service for Apache Sparkはバッチ・ストリーミング分析処理エンジンです。"
+      ],
+      "relatedLessonId": "S2_L2"
+    },
+    {
+      "id": "S2_Q04",
+      "sectionId": "S2",
+      "topicTag": "2.2 NoSQL 選定",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "スマート工場を運営する製造業が、全国50工場に設置した10万台のIoTセンサーから毎秒数十万件の時系列データを収集し、リアルタイムの機械異常監視を行いたいと考えています。ペタバイト級のデータに対して超低遅延・高スループットの読み書きを実現できる最適なデータベースはどれですか？",
+      "options": [
+        "Cloud SQL",
+        "Looker",
+        "Firestore",
+        "Bigtable"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "explanation": "Bigtableはペタバイト級の大規模時系列データ・IoTテレメトリ・監視ログなどに対し、ミリ秒単位の低遅延かつ高スループットな読み書きを提供するワイドカラム型NoSQLデータベースです。",
+      "optionExplanations": [
+        "不正解：Cloud SQLは一般的なリレーショナル業務アプリ向けで、毎秒数十万件規模のIoT時系列書き込みには適しません。",
+        "不正解：LookerはBI可視化プラットフォームであり、データ保存用DBではありません。",
+        "不正解：Firestoreはモバイル・Webアプリのドキュメント同期に優れますが、超大規模IoT時系列処理ではBigtableが適します。",
+        "正解：超大規模なIoTセンサーデータと高スループット・低遅延要件にはBigtableが最適です。"
+      ],
+      "relatedLessonId": "S2_L2"
+    },
+    {
+      "id": "S2_Q05",
+      "sectionId": "S2",
+      "topicTag": "2.3 リアルタイム パイプライン",
+      "difficulty": "EXAM",
+      "isMultiSelect": true,
+      "selectCount": 2,
+      "questionText": "あるEC企業が、サイト上のクリックストリームや決済イベントを「発生と同時に」取り込み、重複排除や不正スコア計算などの変換加工を行ってBigQueryへリアルタイム投入するストリーミング基盤を構築したいと考えています。このパイプラインの中核として組み合わせるべきGoogle Cloud製品はどれですか？（2つ選択）",
+      "options": [
+        "Cloud Storage Archive（年1回未満アクセスの長期保存）",
+        "Pub/Sub（大量イベントの非同期取り込みと配信）",
+        "DNS（ドメイン名とIPアドレスの変換）",
+        "Google Workspace（メール・ドキュメント業務）",
+        "Dataflow（ストリーミング・バッチ統合の変換処理）"
+      ],
+      "correctIndices": [
+        1,
+        4
+      ],
+      "explanation": "リアルタイム分析パイプラインの標準構成は、Pub/Subで高スループットにイベントを受け取り、Dataflowで変換・加工・クレンジングを行ってBigQueryやLookerへ連携するパターンです。",
+      "optionExplanations": [
+        "不正解：Archiveは長期コールド保管向けであり、リアルタイム変換処理には使用しません。",
+        "正解：Pub/Subは発生し続けるイベントを確実にバッファ・配信する取り込み基盤として最適です。",
+        "不正解：DNSはネットワークの名前解決サービスです。",
+        "不正解：Google Workspaceは従業員向けSaaS生産性ツールです。",
+        "正解：Dataflowはサーバーレスでストリーミングデータのリアルタイム変換・加工を担います。"
+      ],
+      "relatedLessonId": "S2_L3"
+    },
+    {
+      "id": "S2_Q06",
+      "sectionId": "S2",
+      "topicTag": "2.1 DB / DWH / データレイク",
+      "difficulty": "BASIC",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "ある総合商社が、過去の全社売上履歴（構造化データ）を複数部署から統合し、インフラ管理なしでSQLを使って数秒〜数十秒で大規模集計・経営ダッシュボード分析を行いたいと考えています。最も適した製品カテゴリとサービスはどれですか？",
+      "options": [
+        "サーバーレス データウェアハウスである BigQuery",
+        "オブジェクトストレージ単独での手動Excel集計",
+        "モバイル同期向けドキュメントDBの Firestore",
+        "非同期メッセージング基盤の Pub/Sub"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanation": "BigQueryはサーバーレスのデータウェアハウスであり、大規模な構造化・半構造化データを統合して高速にSQL分析（OLAP）を行う用途に最適化されています。",
+      "optionExplanations": [
+        "正解：大規模データの統合・高速SQL集計・インフラレス運用という要件にBigQueryが完全に合致します。",
+        "不正解：オブジェクトストレージ単独では高速なSQL分析や大規模経営ダッシュボードは実現できません。",
+        "不正解：Firestoreはアプリ向けOLTPのドキュメントDBであり、全社DWH分析向けではありません。",
+        "不正解：Pub/Subはメッセージ受け渡しの基盤で、分析ウェアハウスではありません。"
+      ],
+      "relatedLessonId": "S2_L1"
+    },
+    {
+      "id": "S2_Q07",
+      "sectionId": "S2",
+      "topicTag": "2.3 Looker とデータの民主化",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "あるサブスクリプション企業では、営業部門・マーケティング部門・財務部門がそれぞれ独自のSQLやスプレッドシートで「月次解約率」を計算しており、会議のたびに数値が一致せず意思決定が停滞しています。BigQueryと連携して指標定義を統一し、SQLを書けない担当者にも安全なセルフサービス分析を提供したい場合、導入すべき製品はどれですか？",
+      "options": [
+        "Spanner",
+        "Cloud Storage Coldline",
+        "Looker",
+        "AlloyDB"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanation": "Lookerはセマンティックレイヤーでビジネス指標（KPI）の定義を一元管理し、組織全体で同じ正しい数値に基づくセルフサービスBIと業務ワークフロー連携（データの民主化）を実現します。",
+      "optionExplanations": [
+        "不正解：Spannerはグローバル分散トランザクションDBであり、BI指標管理ツールではありません。",
+        "不正解：Coldlineは低頻度アクセス向けストレージクラスです。",
+        "正解：KPI定義の一元化・SQL不要の探索・BigQueryとのリアルタイム連携はLookerの中核価値です。",
+        "不正解：AlloyDBはPostgreSQL互換のリレーショナルDBであり、BIツールではありません。"
+      ],
+      "relatedLessonId": "S2_L3"
+    },
+    {
+      "id": "S2_Q08",
+      "sectionId": "S2",
+      "topicTag": "2.2 AlloyDB とモダナイゼーション",
+      "difficulty": "EXAM",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "ある大手物流企業が、オンプレミスで稼働中の基幹PostgreSQLデータベースの性能限界と運用負荷に悩んでいます。既存アプリのSQL互換性を可能な限り維持しながら、トランザクション性能とリアルタイム分析性能を大幅に向上させたい場合、最も適した移行先はどれですか？",
+      "options": [
+        "Firestore",
+        "Cloud Storage Standard",
+        "Bigtable",
+        "AlloyDB for PostgreSQL"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "explanation": "AlloyDBはPostgreSQLと完全互換でありながら、Google Cloud独自のアーキテクチャによって標準的なPostgreSQLを大きく上回る処理速度・高可用性・分析連携を実現するマネージドDBです。",
+      "optionExplanations": [
+        "不正解：FirestoreはNoSQLドキュメントDBであり、PostgreSQLのSQL互換性は持ちません。",
+        "不正解：Cloud Storageはオブジェクトストレージであり、PostgreSQLの移行先にはなりません。",
+        "不正解：Bigtableはワイドカラム型NoSQLで、既存PostgreSQLアプリからの直接移行には大規模な書き換えが必要です。",
+        "正解：PostgreSQL互換を保った高性能モダナイゼーションにはAlloyDBが最適です。"
+      ],
+      "relatedLessonId": "S2_L2"
+    },
+    {
+      "id": "S2_Q09",
+      "sectionId": "S2",
+      "topicTag": "2.1 データサプライチェーン",
+      "difficulty": "BASIC",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "データサプライチェーンの6段階（生成・収集・処理・保存・分析・活用）において、ECサイトが「顧客の購買傾向を分析した結果をもとに、アプリ上で最適な商品を自動レコメンドし、売上向上につなげる」フェーズはどれに該当しますか？",
+      "options": [
+        "データ生成（Data Genesis）",
+        "データ活用・活性化（Activation）",
+        "データ保存（Storage）",
+        "データ収集（Collection）"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanation": "分析で得られた洞察をダッシュボード共有や自動レコメンド、業務判断など実際のビジネスアクションへ組み込む最終段階が「活用・活性化（Activation）」です。",
+      "optionExplanations": [
+        "不正解：生成は購買操作やセンサー計測などで元データが生まれる最初の段階です。",
+        "正解：分析結果を実際の顧客体験や施策実行へ結びつける行為はデータ活用（Activation）です。",
+        "不正解：保存はDB・DWH・データレイクへ安全に保管する段階です。",
+        "不正解：収集は各所からデータをパイプラインへ取り込む段階です。"
+      ],
+      "relatedLessonId": "S2_L1"
+    },
+    {
+      "id": "S2_Q10",
+      "sectionId": "S2",
+      "topicTag": "2.1 ガバナンスとオープン性",
+      "difficulty": "EXAM",
+      "isMultiSelect": true,
+      "selectCount": 2,
+      "questionText": "複数の子会社を持つ持株会社が、部門ごとのデータサイロを解消して全社横断のAI・分析基盤を整備しようとしています。長期的な相互運用性と安全なデータ利用を両立するために重視すべき方針はどれですか？（2つ選択）",
+      "options": [
+        "統一されたデータガバナンスを整備し、アクセス権限・品質・コンプライアンスを一元管理する",
+        "各子会社に独自の非公開データ形式を自由に作らせ、相互接続を禁止する",
+        "機密性のある顧客データを暗号化せずに全員へ公開共有する",
+        "オープンなデータ形式や標準インターフェースを採用し、特定ベンダーへのロックインを防ぐ",
+        "データを一切統合せず、毎月PDFへ印刷して郵送で共有する"
+      ],
+      "correctIndices": [
+        0,
+        3
+      ],
+      "explanation": "データサイロ解消とAI活用の土台には、全社統一のデータガバナンスによる安全・高品質な管理と、オープン性・相互運用性によるロックイン回避が不可欠です。",
+      "optionExplanations": [
+        "正解：ガバナンスの一元化により、規制を守りつつ全社横断での安全なデータ活用が可能になります。",
+        "不正解：独自形式と遮断はデータサイロをさらに悪化させます。",
+        "不正解：無暗号・無制限の公開は重大な情報漏洩リスクと法令違反を招きます。",
+        "正解：オープンフォーマット採用により、多様な分析・AIエンジンから柔軟に利用できロックインを防げます。",
+        "不正解：PDF印刷による共有は分析やAI活用を阻害する非効率な手法です。"
+      ],
+      "relatedLessonId": "S2_L1"
+    },
+    {
+      "id": "S2_Q11",
+      "sectionId": "S2",
+      "topicTag": "2.2 Cloud Storage Autoclass",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "ある研究機関が、数百万件の研究データファイルをCloud Storageへ保存していますが、各ファイルが「今後いつ・どの頻度で再参照されるか」を事前に予測することが困難です。運用者が手動でライフサイクルルールを作り続けずにストレージ費用を最適化したい場合、利用すべき機能はどれですか？",
+      "options": [
+        "全ファイルを常時 Standard クラスに固定する設定",
+        "Cloud Storage の Autoclass 機能",
+        "すべての研究データを Firestore へ複製する構成",
+        "手動で毎月ファイルを Archive から削除する運用"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanation": "Autoclassを有効にすると、オブジェクトごとのアクセスパターンを自動監視し、頻繁なデータはStandardへ、参照が減ったデータは順次より安価なクラスへ自動移行させてコストを最適化できます。",
+      "optionExplanations": [
+        "不正解：参照されないデータまでStandardに残すため費用が最適化されません。",
+        "正解：アクセス頻度が予測できない大量オブジェクトの自動コスト最適化にはAutoclassが最適です。",
+        "不正解：Firestoreは大容量研究ファイルの保管には適さず割高になります。",
+        "不正解：必要な研究データを削除してしまっては保存目的を果たせません。"
+      ],
+      "relatedLessonId": "S2_L2"
+    },
+    {
+      "id": "S2_Q12",
+      "sectionId": "S2",
+      "topicTag": "2.3 Managed Service for Apache Spark",
+      "difficulty": "EXAM",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "ある通信企業が、オンプレミスのHadoopクラスタ上で運用している多数のApache Spark ETLジョブをクラウドへ移行したいと考えています。既存コードの書き換えを最小限にしつつ、インフラの保守負担を大幅に減らしたい場合、最適なGoogle Cloud製品はどれですか？",
+      "options": [
+        "Cloud SQL",
+        "Looker",
+        "Managed Service for Apache Spark（旧 Dataproc）",
+        "Firestore"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanation": "Managed Service for Apache Spark（旧 Dataproc）は、Apache SparkやHadoop、Flinkなどオープンソースの分散データ処理をサーバーレスまたはマネージドクラスタで実行でき、既存Spark資産のスムーズな移行に最適です。",
+      "optionExplanations": [
+        "不正解：Cloud SQLはリレーショナルDBであり、Sparkジョブの実行基盤ではありません。",
+        "不正解：LookerはBIツールであり、Spark ETLを実行する基盤ではありません。",
+        "正解：既存のApache Spark / Hadoopジョブを最小改修・低運用負荷で実行できるManaged Service for Apache Sparkが最適です。",
+        "不正解：Firestoreはアプリ向けNoSQLデータベースであり、Sparkジョブ実行には使えません。"
+      ],
+      "relatedLessonId": "S2_L3"
+    },
+    {
+      "id": "S2_Q13",
+      "sectionId": "S2",
+      "topicTag": "2.2 Firestore の選定",
+      "difficulty": "BASIC",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "オンライン語学学習のモバイルアプリを開発しているチームが、ユーザーの学習進捗やチャット履歴を端末間でリアルタイムに同期し、地下鉄などオフライン環境でも利用できるようにしたいと考えています。バックエンドサーバーの管理負荷も最小限にしたい場合、最適なデータベースはどれですか？",
+      "options": [
+        "Firestore",
+        "Cloud Storage Archive",
+        "BigQuery",
+        "Managed Service for Apache Spark"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanation": "Firestoreはドキュメント型のサーバーレスNoSQLデータベースで、モバイル・Webアプリ向けのリアルタイム同期、オフラインサポート、柔軟なスキーマを標準提供しています。",
+      "optionExplanations": [
+        "正解：リアルタイム同期・オフライン対応・サーバーレスというモバイルアプリの要件にFirestoreが最適です。",
+        "不正解：Archiveは低頻度アクセスのファイル保管用であり、アプリ同期には使えません。",
+        "不正解：BigQueryは分析用DWHで、モバイル端末間の即時同期DBではありません。",
+        "不正解：Managed Service for Apache Sparkは分散データ処理基盤で、モバイルアプリDBではありません。"
+      ],
+      "relatedLessonId": "S2_L2"
+    },
+    {
+      "id": "S2_Q14",
+      "sectionId": "S2",
+      "topicTag": "2.3 ストリーミング分析の重要性",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "あるクレジットカード会社が、盗難カードによる不正決済を「取引が承認される前、あるいは直後の数秒以内」に検知して自動ブロックしたいと考えています。これまで行っていた夜間バッチ分析から移行すべきアプローチはどれですか？",
+      "options": [
+        "週次でのCSV手動エクスポートとスプレッドシート集計",
+        "四半期に1回のArchiveクラスへのバックアップ実行",
+        "月次レポートのPDF出力と関係部署へのメール配信",
+        "リアルタイム ストリーミング分析パイプラインの導入"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "explanation": "不正決済の即時ブロックのように「今この瞬間の異常」への対応が求められるユースケースでは、発生から数秒以内に処理・判定するリアルタイム ストリーミング分析が不可欠です。",
+      "optionExplanations": [
+        "不正解：週次集計では不正決済発生から最大1週間も検知が遅れてしまいます。",
+        "不正解：バックアップは災害対策であり、不正検知のスピード向上にはなりません。",
+        "不正解：月次レポートでは事後報告にしかならず、被害拡大を防げません。",
+        "正解：イベントを即時処理して即断・自動ブロックできるストリーミング分析が最適です。"
+      ],
+      "relatedLessonId": "S2_L3"
+    },
+    {
+      "id": "S2_Q15",
+      "sectionId": "S2",
+      "topicTag": "2.1 構造化・非構造化データと保存先",
+      "difficulty": "EXAM",
+      "isMultiSelect": true,
+      "selectCount": 2,
+      "questionText": "ある損害保険会社が、事故報告で届く「車両損傷の写真・ドライブレコーダー動画・PDF診断書（非構造化データ）」と「契約者情報・保険金支払履歴（構造化データ）」をどちらも将来のAI査定・経営分析に活かそうとしています。適切な設計方針はどれですか？（2つ選択）",
+      "options": [
+        "写真・動画・PDFなどの非構造化データはデータレイクとして Cloud Storage に保存する",
+        "動画ファイルを1行ずつ分解して Cloud SQL の数値カラムだけに強制保存する",
+        "契約情報や支払履歴などの構造化データは統合分析に向けて BigQuery に集約する",
+        "データ活用の価値を高めるため、非構造化データは保存せずに毎回破棄する",
+        "すべてのデータを特定部門の個人PCのローカルフォルダに分散保管する"
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "explanation": "非構造化データは拡張性・低コストに優れたデータレイク（Cloud Storage）へ、構造化データの統合分析はサーバーレスDWH（BigQuery）へ配置し、相互連携させるのがベストプラクティスです。",
+      "optionExplanations": [
+        "正解：画像・動画・PDFなど大容量の非構造化データにはCloud Storageが最適です。",
+        "不正解：動画などの非構造化データを無理にRDBの数値カラムへ押し込むのは不適切です。",
+        "正解：構造化データの全社統合・高速集計・BI/AI活用にはBigQueryが最適です。",
+        "不正解：事故写真や動画はAI画像査定など価値の高い資産であり、破棄は機会損失になります。",
+        "不正解：個人PCへの分散保管はサイロ化・セキュリティリスク・分析不能を招きます。"
+      ],
+      "relatedLessonId": "S2_L1"
+    },
+    {
+      "id": "S2_Q16",
+      "sectionId": "S2",
+      "topicTag": "2.2 Cloud Storage クラス選定",
+      "difficulty": "EXAM",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "監査部門が、四半期に1回行われる定期検査のために業務システムのバックアップファイルをCloud Storageへ保管する計画を立てています。ファイルは最低でも6か月以上保持し、検査時には数秒以内に取り出せる必要があります。保存単価と取り出し頻度のバランスから最もコスト最適なストレージクラスはどれですか？",
+      "options": [
+        "Standard ストレージクラス",
+        "Coldline ストレージクラス",
+        "Nearline ストレージクラス",
+        "Archive ストレージクラス"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanation": "四半期に1回未満（最低保存期間90日）のアクセス頻度に最適化されたクラスはColdlineです。Cloud Storageは全クラスでミリ秒レベルの低遅延アクセスが可能なため、年1回未満向けのArchiveや月1回未満向けのNearlineより本件に最も適合します。",
+      "optionExplanations": [
+        "不正解：Standardは頻繁にアクセスされるデータ向けであり、四半期1回のみの保管では保存単価が割高になります。",
+        "正解：Coldlineは四半期に1回未満のアクセス・最低保存期間90日以上の要件で最も費用対効果に優れています。",
+        "不正解：Nearlineは月1回未満（最低30日）向けであり、四半期1回の利用ではColdlineの方が保存コストを安く抑えられます。",
+        "不正解：Archiveは年1回未満（最低365日）向けのため、四半期ごとに読み出す運用ではアクセス料金が割高になりやすいです。"
+      ],
+      "relatedLessonId": "S2_L2"
+    },
+    {
+      "id": "S2_Q17",
+      "sectionId": "S2",
+      "topicTag": "2.1 構造化・半構造化・非構造化データ",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "ある保険会社が顧客アプリから出力される「ネストされたJSON形式のAPIアクセスログ」と、コールセンターで記録された「通話録音MP3ファイル」の両方を分析基盤に取り込もうとしています。これら2つのデータ形式の組み合わせとして正しいものはどれですか？",
+      "options": [
+        "どちらも厳密な行と列で表される構造化データ",
+        "APIアクセスログが非構造化データ、通話録音が構造化データ",
+        "APIアクセスログが1stパーティデータ、通話録音が3rdパーティデータ",
+        "APIアクセスログが半構造化データ、通話録音が非構造化データ"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "explanation": "JSONやXMLのように厳密な表形式ではないものの、キーやタグによる階層構造を持つデータは「半構造化データ」です。一方、音声ファイル・画像・動画・PDF文書などの決まった構造を持たないものは「非構造化データ」に分類されます。",
+      "optionExplanations": [
+        "不正解：どちらもリレーショナル表のような固定の行・列スキーマを持つ構造化データではありません。",
+        "不正解：JSON形式のログはタグ・階層構造を持つため非構造化ではなく半構造化データです。",
+        "不正解：自社アプリログも自社コールセンター録音もどちらも1stパーティであり、また設問はデータ構造の分類を問うています。",
+        "正解：キー/階層を持つJSONログは半構造化データ、定型構造を持たない音声MP3は非構造化データです。"
+      ],
+      "relatedLessonId": "S2_L1"
+    },
+    {
+      "id": "S2_Q18",
+      "sectionId": "S2",
+      "topicTag": "2.3 Pub/Sub の役割",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "大規模ECサイトで、タイムセールの開始直後に注文イベントや閲覧ログが平常時の50倍に急増し、後続の分析処理パイプラインが一時的に処理落ちしてデータを取りこぼす障害が発生しました。送信元と処理系を疎結合にし、大量イベントを確実に緩衝・非同期配信できるGoogle Cloud製品はどれですか？",
+      "options": [
+        "Pub/Sub",
+        "Looker",
+        "Cloud Storage Archive",
+        "Cloud SQL"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanation": "Pub/Subは高スループットな非同期メッセージング基盤です。大量のイベントスパイクを安全にバッファし、後続のDataflowや分析システムが処理可能なペースで確実に受け渡すことでデータ欠損を防ぎます。",
+      "optionExplanations": [
+        "正解：急増するイベントを取りこぼさず非同期・疎結合で中継する役割にはPub/Subが最適です。",
+        "不正解：LookerはBI可視化プラットフォームであり、イベントのバッファリング・配信基盤ではありません。",
+        "不正解：Archiveは年1回未満アクセスの長期保存クラスであり、リアルタイムのイベント中継用途には使えません。",
+        "不正解：Cloud SQLはトランザクション用RDBであり、スパイクするストリームメッセージの非同期配信には不向きです。"
+      ],
+      "relatedLessonId": "S2_L3"
+    },
+    {
+      "id": "S2_Q19",
+      "sectionId": "S2",
+      "topicTag": "2.2 Cloud SQL の選定",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "国内のみでサービスを展開する中堅BtoB企業が、オンプレミス上の標準的なMySQLデータベースをクラウドへ移行したいと考えています。グローバル水平拡張や極端な超低遅延要件はありませんが、既存アプリコードの改修を最小限に抑え、OSパッチ適用・自動バックアップ・高可用性構成の運用負担を減らしたい場合、最も妥当な移行先はどれですか？",
+      "options": [
+        "Bigtable",
+        "Firestore",
+        "Cloud SQL for MySQL",
+        "BigQuery"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanation": "既存のMySQL（およびPostgreSQL、SQL Server）データベースを最小限の変更でフルマネージド化したい場合、Cloud SQLが最もコストと移行工数のバランスに優れたリプラットフォーム先です。",
+      "optionExplanations": [
+        "不正解：Bigtableはワイドカラム型NoSQLであり、MySQLのSQL互換性がないため大規模な改修が必要になります。",
+        "不正解：Firestoreはドキュメント型NoSQLであり、既存MySQLリレーショナルアプリの直接移行先にはなりません。",
+        "正解：既存MySQL互換を維持したまま保守・バックアップ・HA運用をGoogle Cloudへ委ねられるCloud SQLが最適です。",
+        "不正解：BigQueryは分析用データウェアハウス（OLAP）であり、業務アプリの通常トランザクション処理（OLTP）向けではありません。"
+      ],
+      "relatedLessonId": "S2_L2"
+    },
+    {
+      "id": "S2_Q20",
+      "sectionId": "S2",
+      "topicTag": "2.1 データ基盤とパーティ分類",
+      "difficulty": "EXAM",
+      "isMultiSelect": true,
+      "selectCount": 2,
+      "questionText": "データ基盤の刷新プロジェクトを進める企業が、データ種別と保存基盤の定義を社内で統一しようとしています。次の記述のうち正しいものはどれですか？（2つ選択）",
+      "options": [
+        "外部の調査会社から購入した人口統計データは1stパーティデータであり、他社との差別化が最も高い自社資産である",
+        "データベース（DB）は非構造化データの長期保管に特化しており、トランザクション整合性を扱えない",
+        "自社が直接集めた購買履歴は1stパーティデータ、業務提携パートナーから共有された相手方のデータは2ndパーティデータに分類される",
+        "データウェアハウス（DWH）は画像・動画・音声ファイルを一切加工せず安価に置くことを主目的とする",
+        "データレイクは画像・動画・ログなど非構造化データを含む生データを加工前のまま大量保存し、将来のAI学習や多様な分析に備える基盤である"
+      ],
+      "correctIndices": [
+        2,
+        4
+      ],
+      "explanation": "提供元による分類は自社直接＝1st、提携先共有＝2nd、外部購入＝3rdです。また基盤の役割は、DB＝日々の取引（OLTP）、DWH＝構造化データ中心の統合集計（OLAP）、データレイク＝非構造化含む生データの大量保存です。",
+      "optionExplanations": [
+        "不正解：調査会社から購入する外部データは3rdパーティデータであり、独自性が最も高いのは自社の1stパーティデータです。",
+        "不正解：日々のトランザクション整合性（OLTP）を高速・正確に処理するのがデータベースの役割です。",
+        "正解：自社直接収集が1stパーティ、提携パートナー企業からの共有データが2ndパーティという分類が正確です。",
+        "不正解：未加工の画像・動画・音声を安価に大量保存する主役割はDWHではなくデータレイクです。",
+        "正解：多様な形式の生データをそのまま保持して将来のAI・探索分析へ活かせる点がデータレイクの本質です。"
+      ],
+      "relatedLessonId": "S2_L1"
+    },
+    {
+      "id": "S2_Q21",
+      "sectionId": "S2",
+      "topicTag": "2.3 Dataflow（統合処理モデル）",
+      "difficulty": "EXAM",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "あるメディア企業のデータエンジニアチームは、「過去の膨大なアクセスログを毎晩まとめて再計算するバッチ処理」と「現在発生している視聴イベントを数秒以内に集計するストリーミング処理」を別々の製品・コードベースで運用しており、保守コストが肥大化しています。Apache Beamをベースに単一コード・フルマネージドでバッチとストリーミングの両方を処理できるGoogle Cloud製品はどれですか？",
+      "options": [
+        "Cloud Storage Autoclass",
+        "Spanner",
+        "Pub/Sub",
+        "Dataflow"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "explanation": "DataflowはApache Beamを基盤とするフルマネージドなデータ処理サービスです。バッチ処理とストリーミング処理を同一のプログラミングモデルで記述・自動スケール実行できるため、コードの二重管理を解消できます。",
+      "optionExplanations": [
+        "不正解：Autoclassはオブジェクトストレージのクラス自動最適化機能であり、データ変換パイプラインではありません。",
+        "不正解：Spannerはグローバル分散リレーショナルDBであり、ETL処理エンジンではありません。",
+        "不正解：Pub/Subはイベントの取り込み・配信メッセージング基盤であり、複雑な変換・バッチ再計算の実行基盤ではありません。",
+        "正解：バッチとストリーミングを統一コードでサーバーレス実行できるDataflowが保守負荷削減に最適です。"
+      ],
+      "relatedLessonId": "S2_L3"
+    },
+    {
+      "id": "S2_Q22",
+      "sectionId": "S2",
+      "topicTag": "2.1 データサイロ",
+      "difficulty": "BASIC",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "ある銀行では、クレジットカード部門・住宅ローン部門・ネットバンキング部門がそれぞれ独立したデータベースを持ち、相互に連携していません。そのため顧客に重複した案内を送ったり、全社横断でのリスク分析ができなかったりしています。この状態を表す用語はどれですか？",
+      "options": [
+        "データ デモクラタイゼーション（データの民主化）",
+        "データ サイロ（Data Silo）",
+        "ストリーミング分析",
+        "Autoclass 自動移行"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanation": "部門やシステムごとにデータが孤立・分断され、組織全体で横断活用できない状態が「データ サイロ」です。統合データ基盤と統一ガバナンスの整備によって解消します。",
+      "optionExplanations": [
+        "不正解：データの民主化は、組織の誰もが安全にデータへアクセス・分析できる好ましい状態を指します。",
+        "正解：部門ごとにデータが分断されて全社活用や顧客体験の一貫性を妨げる問題はデータ サイロです。",
+        "不正解：ストリーミング分析はデータを発生と同時にリアルタイム処理する技術手法です。",
+        "不正解：AutoclassはCloud Storageのアクセス頻度に応じたクラス最適化機能です。"
+      ],
+      "relatedLessonId": "S2_L1"
+    },
+    {
+      "id": "S2_Q23",
+      "sectionId": "S2",
+      "topicTag": "2.2 Spanner vs Bigtable",
+      "difficulty": "EXAM",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "世界各地のユーザーが同時アクセスする航空券予約プラットフォームが、同じ座席の二重予約（ダブルブッキング）を絶対に防ぐため、「グローバル規模の水平スケーリング」に加えて「SQLによる厳密なトランザクションと強整合性」を必須要件としています。BigtableやFirestoreではなく選定すべき製品はどれですか？",
+      "options": [
+        "Spanner",
+        "Bigtable",
+        "Firestore",
+        "Cloud Storage Standard"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanation": "グローバル規模での水平スケールと、二重予約を許さないSQLベースの厳密なトランザクション・強い一貫性を同時に満たせるのは分散リレーショナルDBのSpannerです。Bigtableはワイドカラム型NoSQLで主にIoT・時系列などの高速処理に向き、SQLや複雑なトランザクション結合の用途ではありません。",
+      "optionExplanations": [
+        "正解：全世界規模の水平拡張と強整合性・SQLトランザクションを両立するSpannerが座席予約基盤に最適です。",
+        "不正解：Bigtableは超低遅延の時系列・キー値アクセスに強みを持つNoSQLで、複雑なSQL結合やグローバル強整合RDB要件には適しません。",
+        "不正解：Firestoreはモバイル・Webアプリのドキュメント同期向けNoSQLで、大規模グローバル航空券基幹のリレーショナル要件には不向きです。",
+        "不正解：Cloud Storageはオブジェクトストレージであり、座席の排他制御トランザクションを行うDBではありません。"
+      ],
+      "relatedLessonId": "S2_L2"
+    },
+    {
+      "id": "S2_Q24",
+      "sectionId": "S2",
+      "topicTag": "2.3 Looker（組み込み分析・通知）",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "飲食店向けPOSサービスを提供するSaaS企業が、加盟店オーナー向けのWeb管理画面の中に「自店舗の売上・原価率をリアルタイムに探索できる分析ダッシュボード」を直接組み込みたいと考えています。さらに原価率が設定値を超えた際にはSlackやメールへ自動通知するワークフロー連携も必要です。最も適した製品はどれですか？",
+      "options": [
+        "Pub/Sub",
+        "Cloud SQL",
+        "Looker",
+        "Managed Service for Apache Spark"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanation": "Lookerは統一指標（セマンティックレイヤー）に基づくダッシュボードだけでなく、自社アプリへの組み込み分析（エンベデッド分析）や、異常検知アラート・他ツール連携などデータの業務活性化（Activation）機能を備えています。",
+      "optionExplanations": [
+        "不正解：Pub/Subはイベントの非同期メッセージング基盤であり、BI可視化・埋め込み画面提供製品ではありません。",
+        "不正解：Cloud SQLはリレーショナルDBであり、埋め込みダッシュボードやKPI定義管理ツールではありません。",
+        "正解：自社SaaSへの埋め込み分析とアラート連携による業務ワークフロー活性化はLookerの強みです。",
+        "不正解：Managed Service for Apache SparkはOSS分散バッチ/ストリーム処理基盤であり、BIプラットフォームではありません。"
+      ],
+      "relatedLessonId": "S2_L3"
+    },
+    {
+      "id": "S2_Q25",
+      "sectionId": "S2",
+      "topicTag": "2.2 Cloud Storage の特性とAutoclass",
+      "difficulty": "STANDARD",
+      "isMultiSelect": true,
+      "selectCount": 2,
+      "questionText": "ある企業が数百万件の業務ファイルをCloud Storageで長期管理するにあたり、コストと運用の両面からストレージ設計を検討しています。Cloud Storageに関する正しい記述はどれですか？（2つ選択）",
+      "options": [
+        "Archiveクラスのデータを取り出す際は、必ず復旧リクエストから数時間〜数日間の解凍待ちが発生する",
+        "Standard・Nearline・Coldline・Archiveのいずれも高耐久性とミリ秒レベルの即時アクセスを備え、差は主に保存単価・取得料金・最低保存期間にある",
+        "Autoclassを有効化すると、ファイルのアクセス頻度が低いほど自動的にデータ内容が削除されて容量がゼロになる",
+        "今後のアクセス頻度が予測しにくいデータに対しては、Autoclassを有効にすることで運用者が手動ルールを作り続けずにクラス最適化できる",
+        "Cloud Storageには非構造化データを保存できないため、動画やPDFはあらかじめCloud SQLのテーブルへ変換する必要がある"
+      ],
+      "correctIndices": [
+        1,
+        3
+      ],
+      "explanation": "Cloud Storageの4クラスはいずれも同一のAPI・高耐久性・即時アクセスを提供し、保存単価・取り出し料金・最低保存期間（Nearline 30日、Coldline 90日、Archive 365日）のバランスで選びます。頻度が読めない場合はAutoclassで自動最適化できます。",
+      "optionExplanations": [
+        "不正解：Google CloudのArchiveクラスは他クラス同様にミリ秒レベルの低遅延で即時アクセス可能です（解凍待ちなし）。",
+        "正解：高い耐久性と即時性は全クラス共通であり、価格体系・アクセス頻度前提・最低保存期間が選定基準になります。",
+        "不正解：Autoclassはデータを削除する機能ではなく、適切な低価格ストレージクラスへ自動移動する機能です。",
+        "正解：アクセスパターンが不明または変化する大量オブジェクトでは、Autoclassにより運用負荷なしでコスト最適化できます。",
+        "不正解：Cloud Storageは画像・動画・PDF等の非構造化オブジェクトをそのまま保存するための基盤です。"
+      ],
+      "relatedLessonId": "S2_L2"
+    },
+    {
+      "id": "S2_Q26",
+      "sectionId": "S2",
+      "topicTag": "2.1 データサプライチェーン",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "製造業のIoT基盤で、①各工場のセンサーで温度ログが生まれ、②ゲートウェイ経由でクラウドへ集め、③欠損値補完・単位統一・異常ノイズ除去を実施し、④ストレージやDWHへ格納して、⑤傾向分析から⑥保守通知へとつなげます。このうち「③」に該当するデータサプライチェーンの段階はどれですか？",
+      "options": [
+        "データ生成（Genesis）",
+        "データ処理・加工（Processing）",
+        "データ分析（Analysis）",
+        "データ活用・活性化（Activation）"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanation": "データサプライチェーンの6段階は「①生成 → ②収集 → ③処理・加工 → ④保存 → ⑤分析 → ⑥活用」です。欠損補完・形式統一・クレンジングなどの変換作業は「データ処理・加工（Processing）」にあたります。",
+      "optionExplanations": [
+        "不正解：生成（Genesis）はセンサー計測などで生データが生まれる①の段階です。",
+        "正解：収集した生データを分析可能な高品質形式へ整えるクレンジング・変換はデータ処理・加工（Processing）です。",
+        "不正解：分析（Analysis）は格納後のデータに対して統計やSQL・MLで傾向を見出す⑤の段階です。",
+        "不正解：活用・活性化（Activation）は分析結果を通知や自動制御など業務アクションへ移す⑥の段階です。"
+      ],
+      "relatedLessonId": "S2_L1"
+    },
+    {
+      "id": "S2_Q27",
+      "sectionId": "S2",
+      "topicTag": "2.3 バッチ vs ストリーミング",
+      "difficulty": "BASIC",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "次のビジネス要件のうち、リアルタイム ストリーミング分析よりも「バッチ処理」の方がコスト効率や運用面で適しているものはどれですか？",
+      "options": [
+        "クレジットカードの不正決済を承認前に数秒以内で検知し自動ブロックする",
+        "工場ラインの急激な異常振動を即座に検知し、安全装置を緊急停止させる",
+        "ECサイトの閲覧行動に合わせて、その場でトップ画面のおすすめ商品を入れ替える",
+        "毎月末の営業終了後に全支店の確定売上明細をまとめて集計し、翌営業日に決算資料と請求書を生成する"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "explanation": "即時対応が不要で、一定期間（日次・月次など）の確定データをまとめて処理すれば十分な業務では、常時稼働リソースを必要としないバッチ処理の方がシンプルかつ低コストです。",
+      "optionExplanations": [
+        "不正解：不正決済の即時ブロックは数秒単位の応答が必要なため、ストリーミング分析が必須です。",
+        "不正解：工場の緊急停止は安全面でミリ秒〜秒単位の検知が求められ、バッチでは手遅れになります。",
+        "不正解：閲覧中のリアルタイム推薦はストリーミング処理で最新行動を反映させる必要があります。",
+        "正解：月次締めや請求書発行のように確定データを定期集計する業務はバッチ処理の典型ユースケースです。"
+      ],
+      "relatedLessonId": "S2_L3"
+    },
+    {
+      "id": "S2_Q28",
+      "sectionId": "S2",
+      "topicTag": "2.3 Managed Service for Apache Spark",
+      "difficulty": "EXAM",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "大手証券会社のデータ基盤チームが、長年にわたってオンプレミスのHadoop環境上で開発・運用してきた大量のPySpark / Spark SQLジョブをクラウドへ移行したいと考えています。既存コードの全面書き換えを避けつつ、クラスタ保守の運用負担を削減し、オープンソースエコシステムとの互換性を維持したい場合に最適なGoogle Cloud製品はどれですか？",
+      "options": [
+        "Managed Service for Apache Spark（旧 Dataproc）",
+        "Looker",
+        "Firestore",
+        "Cloud Storage Nearline"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanation": "Managed Service for Apache Spark（旧 Dataproc）は、オープンソースのApache SparkやHadoop資産を最小限の改修でクラウド移行・実行でき、サーバーレス運用にも対応するため、既存Spark資産を活かすモダナイゼーションに最適です。",
+      "optionExplanations": [
+        "正解：既存のPySpark / Spark SQL / Hadoop資産を低保守負担・高互換で実行できるManaged Service for Apache Sparkが最適です。",
+        "不正解：LookerはBI可視化プラットフォームであり、Spark分散ETLジョブの実行基盤ではありません。",
+        "不正解：Firestoreはアプリ向けNoSQLドキュメントDBであり、Hadoop/Spark互換の分析処理エンジンではありません。",
+        "不正解：Nearlineは低頻度アクセス向けのオブジェクトストレージクラスです。"
+      ],
+      "relatedLessonId": "S2_L3"
+    },
+    {
+      "id": "S2_Q29",
+      "sectionId": "S2",
+      "topicTag": "2.1 オープンフォーマットと基盤分離",
+      "difficulty": "EXAM",
+      "isMultiSelect": true,
+      "selectCount": 2,
+      "questionText": "複数の分析ツールとAIプラットフォームを併用する大企業が、将来にわたってデータ資産のロックインを避けつつ、基幹システムへの負荷を抑えて大規模データ分析を進めるための設計方針として正しいものはどれですか？（2つ選択）",
+      "options": [
+        "ParquetやApache Icebergなどのオープンデータフォーマットを採用し、複数の分析・AIエンジンから相互運用できる構成にする",
+        "すべてのデータ分析や年次集計クエリを、決済処理中の本番OLTPデータベースへ直接実行する",
+        "特定ベンダー専用の非公開バイナリ形式のみでデータを保存し、他ツールからの読み込みを遮断する",
+        "ガバナンスとアクセス権限の統一を廃止し、各部署が自由に本番データのコピーをローカルへ保存する",
+        "日々のトランザクション処理用DBと分析用データウェアハウス（BigQuery）を役割分離し、必要に応じて非構造化データレイクとも連携させる"
+      ],
+      "correctIndices": [
+        0,
+        4
+      ],
+      "explanation": "AI時代のデータ基盤は、Parquet/Apache Icebergなどのオープンフォーマットでロックインを防ぎつつ、OLTP用DBとOLAP用DWH（BigQuery）・非構造化データレイク（Cloud Storage）を適切に分離・連携させ、統一ガバナンスで守ることが定石です。",
+      "optionExplanations": [
+        "正解：オープンフォーマット採用により、特定製品に縛られず多様なエンジンで同じデータ資産を柔軟に活用できます。",
+        "不正解：重い分析クエリを本番OLTP DBへ直接投げると、決済や注文処理の応答悪化・障害を引き起こします。",
+        "不正解：非公開形式への囲い込みはベンダーロックインとデータサイロ化を招きます。",
+        "不正解：ガバナンス廃止とローカル分散は、漏洩リスク・法令違反・指標不一致を深刻化させます。",
+        "正解：用途に応じた基盤分離（OLTP / DWH / データレイク）と連携設計が、性能・拡張性・AI活用のすべてを高めます。"
+      ],
+      "relatedLessonId": "S2_L1"
+    },
+    {
+      "id": "S2_Q30",
+      "sectionId": "S2",
+      "topicTag": "2.3 リアルタイム分析パイプライン全体像",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "全国展開する小売チェーンが、各店舗のレジ売上や在庫変動をリアルタイムに把握するため「Pub/Sub → Dataflow → BigQuery」のストリーミング分析基盤を構築しました。次に、SQLを書けない店舗マネージャーが最新指標を統一された定義でブラウザから確認し、欠品発生時に通知を受け取れるようにしたい場合、パイプラインの最終層に追加すべき製品はどれですか？",
+      "options": [
+        "AlloyDB for PostgreSQL",
+        "Bigtable",
+        "Looker",
+        "Cloud Storage Archive"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanation": "Google Cloudにおけるリアルタイム分析パイプラインの定番構成は「Pub/Sub（取り込み）→ Dataflow（変換・加工）→ BigQuery（高速分析・保存）→ Looker（統一指標での可視化・アラート通知・データの民主化）」です。",
+      "optionExplanations": [
+        "不正解：AlloyDBはPostgreSQL互換の運用向けRDBであり、非エンジニア向けのBI可視化・通知層ではありません。",
+        "不正解：Bigtableは超低遅延NoSQLデータベースであり、統一KPIダッシュボード提供ツールではありません。",
+        "正解：BigQueryと直結し、SQL不要のセルフサービス可視化とアラート通知を担うLookerが最終層に最適です。",
+        "不正解：Archiveは長期コールド保存クラスであり、最新在庫をリアルタイムに可視化するBIツールではありません。"
+      ],
+      "relatedLessonId": "S2_L3"
+    }
+  ]
+}

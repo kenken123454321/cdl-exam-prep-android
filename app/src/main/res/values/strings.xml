@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CDL試験対策</string>
+    <string name="nav_home">ホーム</string>
+    <string name="nav_study">学ぶ</string>
+    <string name="nav_quiz">演習</string>
+    <string name="nav_stats">分析</string>
+</resources>

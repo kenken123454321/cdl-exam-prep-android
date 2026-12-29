@@ -1,0 +1,706 @@
+{
+  "categories": [
+    {
+      "id": "M1",
+      "sectionId": "S2",
+      "titleJa": "データベース＆ストレージ選び分け",
+      "subtitleJa": "要件キーワードから最適なデータ基盤を即断する",
+      "colorHex": "#00897B",
+      "decisionRules": [
+        {
+          "scenarioKeyword": "非構造化データ・画像・動画・バックアップを低コスト保存",
+          "recommendedService": "Cloud Storage（4クラス）",
+          "reasonJa": "オブジェクト単位で容量無制限に保存でき、Standard（頻繁）／Nearline（30日以上・月1回未満）／Coldline（90日以上・四半期1回未満）／Archive（365日以上・年1回未満）からアクセス頻度に合わせて最適化できます。",
+          "examTrapJa": "引っ掛け：Archive は「読み出し不可」ではなく通常ストレージと同等のミリ秒単位で即アクセス可能です。違いは最低保存期間と取得・操作単価です。また SQL クエリで集計する用途は BigQuery です。"
+        },
+        {
+          "scenarioKeyword": "アクセス頻度が読めない・時間経過で変化するファイルの自動最適化",
+          "recommendedService": "Cloud Storage（Autoclass）",
+          "reasonJa": "オブジェクトの実際のアクセスパターンを監視し、Standard・Nearline・Coldline・Archive 間を自動で移行します。手動のライフサイクルルール設計なしにストレージ費を抑えられます。",
+          "examTrapJa": "引っ掛け：「保存から90日後に必ずアーカイブ」のようにルールが確定している場合は Object Lifecycle Management（手動ルール）、「頻度が予測不能・混在」なら Autoclass を選びます。"
+        },
+        {
+          "scenarioKeyword": "グローバル規模で強整合性・水平スケールする RDB",
+          "recommendedService": "Cloud Spanner",
+          "reasonJa": "世界複数リージョンにまたがっても外部整合性（強整合性）と無停止の水平スケールを両立するフルマネージド RDB です。マルチリージョン構成では最大 99.999% の可用性 SLA を提供します。",
+          "examTrapJa": "引っ掛け：Cloud SQL はリージョン内・垂直スケール中心のため「グローバル展開＋水平スケール＋強整合性」で選ばせないこと。また分析（OLAP）基盤の BigQuery とも役割が異なります。"
+        },
+        {
+          "scenarioKeyword": "既存 MySQL / PostgreSQL / SQL Server の最小改修移行",
+          "recommendedService": "Cloud SQL",
+          "reasonJa": "パッチ適用・バックアップ・高可用性（HA）フェイルオーバーを自動化した標準マネージド RDB です。リージョン〜単一拠点規模の Web アプリや業務システムを少ない改修でリフト＆シフトできます。",
+          "examTrapJa": "引っ掛け：数 TB〜数十 TB を超える大規模トランザクションや世界分散の水平スケールが必要な場合は Cloud Spanner や AlloyDB を検討します。「まず既存 RDB を手軽にマネージド化」が Cloud SQL です。"
+        },
+        {
+          "scenarioKeyword": "PostgreSQL 互換で超高スループット・HTAP（トランザクション＋分析）",
+          "recommendedService": "AlloyDB for PostgreSQL",
+          "reasonJa": "標準 PostgreSQL と完全互換を保ちつつ、コンピュートとストレージの分離構造や内蔵カラムナエンジンにより、高負荷 OLTP とリアルタイム分析（HTAP）を同一基盤で高速処理できます。",
+          "examTrapJa": "引っ掛け：MySQL や SQL Server 互換を求められている場合は Cloud SQL（AlloyDB は PostgreSQL 互換専用）。世界複数リージョンへの強整合性・無制限水平スケールが最優先なら Cloud Spanner です。"
+        },
+        {
+          "scenarioKeyword": "ペタバイト級・ミリ秒以下の低遅延 NoSQL（IoT・時系列・アドテク）",
+          "recommendedService": "Cloud Bigtable",
+          "reasonJa": "キー・バリュー／ワイドカラム型のマネージド NoSQL で、毎秒数百万件の読み書きと一桁ミリ秒の低遅延を実現します。センサーデータ、金融ティック、レコメンド特徴量配信に最適です。",
+          "examTrapJa": "引っ掛け：Bigtable は SQL の複雑な JOIN や複数行トランザクションには不向きです。グローバルな強整合性 RDB なら Cloud Spanner、モバイル同期のドキュメント DB なら Firestore を選びます。"
+        },
+        {
+          "scenarioKeyword": "モバイル／Web アプリのリアルタイム同期・オフライン対応 DB",
+          "recommendedService": "Firestore",
+          "reasonJa": "サーバーレスのドキュメント型 NoSQL DB です。端末側への自動リアルタイム同期とオフラインキャッシュを備え、チャット・ゲーム・EC カートなどのバックエンドを素早く構築できます。",
+          "examTrapJa": "引っ掛け：ペタバイト級の IoT 時系列書き込みは Cloud Bigtable、社内大規模データの SQL 分析は BigQuery、厳密なリレーショナル結合は Cloud SQL / Spanner です。"
+        },
+        {
+          "scenarioKeyword": "ペタバイト級の社内データを SQL で高速集計・DWH 運用",
+          "recommendedService": "BigQuery",
+          "reasonJa": "コンピュートとストレージを分離したサーバーレス DWH（OLAP）です。インフラ設計なしで大量の構造化・半構造化データを標準 SQL で分析でき、組み込み ML や BI 連携にも対応します。",
+          "examTrapJa": "引っ掛け：1件ずつの頻繁な更新（注文登録・在庫減算などの OLTP）に BigQuery を使うのは誤りです。トランザクション処理は Cloud SQL / AlloyDB / Cloud Spanner の役割です。"
+        }
+      ],
+      "comparisonTable": {
+        "title": "データ基盤・ストレージ 比較早見表",
+        "headers": [
+          "製品",
+          "データモデル",
+          "強み",
+          "代表ユースケース"
+        ],
+        "rows": [
+          [
+            "Cloud Storage（4クラス）",
+            "オブジェクト（非構造化）",
+            "容量無制限・頻度別4クラスで低コスト保存",
+            "画像・動画・ログ保管・バックアップ・データレイク"
+          ],
+          [
+            "Cloud Storage（Autoclass）",
+            "オブジェクト（自動最適化）",
+            "アクセス傾向に応じてクラスを自動移行",
+            "参照頻度が予測不能・混在するファイル群"
+          ],
+          [
+            "Cloud Spanner",
+            "リレーショナル（OLTP）",
+            "グローバル強整合性・水平スケール・最大99.999%",
+            "国際決済・在庫管理・大規模ゲーム基盤"
+          ],
+          [
+            "Cloud SQL",
+            "リレーショナル（OLTP）",
+            "MySQL / PostgreSQL / SQL Server を手軽に移行",
+            "既存業務アプリ・Web サイト・CMS"
+          ],
+          [
+            "AlloyDB",
+            "リレーショナル（HTAP）",
+            "PostgreSQL 互換で高速 OLTP＋内蔵分析エンジン",
+            "基幹 PostgreSQL 刷新・リアルタイム分析付きアプリ"
+          ],
+          [
+            "Cloud Bigtable",
+            "NoSQL（ワイドカラム）",
+            "ペタバイト規模・超低遅延・高スループット",
+            "IoT センサー・時系列データ・アドテク・不正検知"
+          ],
+          [
+            "Firestore",
+            "NoSQL（ドキュメント）",
+            "サーバーレス・リアルタイム同期・オフライン対応",
+            "モバイル／Web アプリ・チャット・ユーザープロファイル"
+          ],
+          [
+            "BigQuery",
+            "分析用 DWH（OLAP）",
+            "サーバーレス・標準 SQL でペタバイト高速分析",
+            "BI レポート基盤・全社データ分析・ログ横断集計"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "M2",
+      "sectionId": "S4",
+      "titleJa": "コンピュート・アプリ実行＆移行戦略",
+      "subtitleJa": "制御レベル・稼働特性・6R移行パターンで即断する",
+      "colorHex": "#E65100",
+      "decisionRules": [
+        {
+          "scenarioKeyword": "OS・カーネル設定の完全制御や既存 VM のそのまま移行（IaaS）",
+          "recommendedService": "Compute Engine",
+          "reasonJa": "オンプレミスサーバーと同じ感覚で仮想マシン（VM）を起動でき、独自 OS イメージ・ドライバー・細かいネットワーク構成を維持したまま迅速にリフト＆シフト（Rehost）できます。",
+          "examTrapJa": "引っ掛け：「サーバー管理を最小化したい」「コンテナアプリを手軽に動かしたい」という要件では Compute Engine は過剰な運用負担になりやすく、Cloud Run や GKE を選びます。"
+        },
+        {
+          "scenarioKeyword": "中断・再実行を許容できるバッチ処理やテストの大幅コスト削減",
+          "recommendedService": "Spot VMs",
+          "reasonJa": "Google Cloud の余剰コンピュート容量を大幅割引で利用できる VM です。チェックポイント付きのバッチ・データ変換・CI/CD ビルド・レンダリングで劇的なコスト削減が可能です。",
+          "examTrapJa": "引っ掛け：Web サイトの本番 DB や常時稼働 API など「停止不可」のシステムに Spot VMs を使ってはいけません。また中断されない GPU 確保が必要なら Dynamic Workload Scheduler です。"
+        },
+        {
+          "scenarioKeyword": "多数のマイクロサービス・細かな制御が必要なコンテナ運用",
+          "recommendedService": "Google Kubernetes Engine (GKE)",
+          "reasonJa": "マネージドな Kubernetes 基盤として、自動スケーリング・自己修復・複雑なサービス間通信・GPU/TPU ワークロード・カスタムノード構成まで柔軟に制御できます。",
+          "examTrapJa": "引っ掛け：「少人数のチームで単一コンテナ Web API を運用し、0台スケールでコストを抑えたい」場合は GKE ではなくサーバーレスの Cloud Run を選びます。"
+        },
+        {
+          "scenarioKeyword": "ステートレスなコンテナ／Web API をサーバー管理ゼロで稼働",
+          "recommendedService": "Cloud Run",
+          "reasonJa": "任意のコンテナイメージ（またはソースコード）をデプロイするだけで HTTPS 公開・自動スケール・リクエストがない間の0台スケール（従量課金）を実現するサーバーレス実行基盤です。",
+          "examTrapJa": "引っ掛け：Kubernetes API やステートフルな複雑構成が必須なら GKE、OS レベルの独自インストールが必須なら Compute Engine。「コンテナを最も手軽に」なら Cloud Run です。"
+        },
+        {
+          "scenarioKeyword": "ファイル保存やメッセージ受信で動く軽量・単一イベント処理",
+          "recommendedService": "Cloud Run functions",
+          "reasonJa": "旧 Cloud Functions にあたるイベント駆動ランタイムで、Cloud Run 基盤上で動作します。Cloud Storage への画像アップロードや Pub/Sub 通知をトリガーに小さな関数だけを実行できます。",
+          "examTrapJa": "引っ掛け：複数エンドポイントを持つ Web アプリ全体やカスタムランタイムを含むコンテナは Cloud Run サービス、単一エントリポイントの軽量イベント連携は Cloud Run functions です。"
+        },
+        {
+          "scenarioKeyword": "オンプレミス・AWS・Azure と Google Cloud の統一管理",
+          "recommendedService": "GKE Enterprise",
+          "reasonJa": "複数クラウドやオンプレミスにまたがるコンテナ群（Kubernetes クラスタ）を一元的に登録・セキュリティ統制・構成管理できるハイブリッド／マルチクラウド基盤です。",
+          "examTrapJa": "引っ掛け：マルチクラウドでの「データ移動なしの SQL 分析」は BigQuery Omni、「アプリ実行基盤・クラスタの統一管理」が GKE Enterprise です。"
+        },
+        {
+          "scenarioKeyword": "外部パートナー向け API の認証・流量制御・分析・収益化",
+          "recommendedService": "Apigee API Management",
+          "reasonJa": "API プロキシとしてセキュリティ防御、OAuth/API キー認証、レート制限、開発者ポータル、利用状況分析、課金・収益化（API エコノミー）を一括で管理できます。",
+          "examTrapJa": "引っ掛け：DDoS や SQLi など Web 全体への攻撃遮断は Cloud Armor、従業員の社内アプリへのゼロトラスト接続は IAP。API ライフサイクル管理と公開・収益化が Apigee です。"
+        },
+        {
+          "scenarioKeyword": "オンプレミス移行の進め方を選ぶ（速度重視 vs 最適化重視）",
+          "recommendedService": "6R 移行戦略（Rehost / Replatform / Refactor 等）",
+          "reasonJa": "Retire（廃止）・Retain（維持）・Rehost（リフト＆シフト：最速・最小改修）・Replatform（一部マネージド化で運用軽減）・Refactor（クラウドネイティブ再構築）・Reimagine（業務ごと抜本再設計）から価値と工数で選定します。",
+          "examTrapJa": "引っ掛け：「データセンター契約期限が迫っており最速で移行したい」なら Rehost、「アプリ改修を最小限に運用負担を減らしたい」なら Replatform、「将来の拡張性・アジリティを最大化したい」なら Refactor です。"
+        }
+      ],
+      "comparisonTable": {
+        "title": "コンピュート・API・移行戦略 比較早見表",
+        "headers": [
+          "製品 / 戦略",
+          "管理モデル / 種別",
+          "強み",
+          "代表ユースケース"
+        ],
+        "rows": [
+          [
+            "Compute Engine",
+            "IaaS（仮想マシン）",
+            "OS・ネットワークを完全制御・既存 VM 移行が容易",
+            "レガシー業務アプリ・独自ミドルウェア・Rehost 移行"
+          ],
+          [
+            "Spot VMs",
+            "IaaS（割引 VM）",
+            "余剰容量の大幅割引（ただし事前通知付きで中断あり）",
+            "バッチ計算・CI/CD・障害許容の分散処理"
+          ],
+          [
+            "GKE",
+            "マネージド K8s",
+            "大規模コンテナの高度な制御・移植性・AI 基盤対応",
+            "複雑なマイクロサービス・大規模本番クラスタ"
+          ],
+          [
+            "Cloud Run",
+            "サーバーレスコンテナ",
+            "運用ゼロ・任意コンテナ対応・0台スケールで安価",
+            "Web API・マイクロサービス・急激なトラフィック変動"
+          ],
+          [
+            "Cloud Run functions",
+            "FaaS（イベント駆動）",
+            "関数単位でデプロイ・各種イベントに自動連携",
+            "画像サムネイル生成・Pub/Sub 通知処理・Webhook"
+          ],
+          [
+            "GKE Enterprise",
+            "ハイブリッド／マルチ",
+            "オンプレ・他社クラウドのクラスタを一元統制",
+            "規制要件で一部をオンプレ維持する分散基盤"
+          ],
+          [
+            "Apigee API Management",
+            "API 管理基盤",
+            "認証・流量制御・分析・開発者ポータル・収益化",
+            "金融／小売の外部公開 API・パートナー連携"
+          ],
+          [
+            "6R 移行戦略",
+            "移行フレームワーク",
+            "Retire / Retain / Rehost / Replatform / Refactor / Reimagine",
+            "期限・予算・DX 目標に応じた段階的クラウド移行"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "M3",
+      "sectionId": "S3",
+      "titleJa": "AI・ML・生成AI＆エージェント選び分け",
+      "subtitleJa": "「既存API・ローコード・カスタム学習・計算基盤」の最適解を選ぶ",
+      "colorHex": "#7B1FA2",
+      "decisionRules": [
+        {
+          "scenarioKeyword": "エンタープライズで生成AI・エージェントを構築・統制・本番運用",
+          "recommendedService": "Gemini Enterprise Agent Platform",
+          "reasonJa": "2026年版試験の中核となる統合 AI プラットフォームです。モデル選定・エージェント構築・評価・ガバナンス・本番スケーリングを一気通貫で管理できます（旧 Vertex AI 領域を包含）。",
+          "examTrapJa": "引っ掛け：単機能の OCR や翻訳だけが必要でカスタマイズ不要なら事前学習済み API の方が高速かつ低コストです。AI エージェントの企業向け統合・統制基盤として出題されます。"
+        },
+        {
+          "scenarioKeyword": "ノーコード／ローコードで AI エージェントやプロンプトを迅速試作",
+          "recommendedService": "Agent Studio（Agent Platform 上）",
+          "reasonJa": "Gemini Enterprise Agent Platform 上の GUI ツールとして、プロンプト設計・モデル調整・グラウンディング・エージェント動作テストを少ない開発工数で行えます。",
+          "examTrapJa": "引っ掛け：表形式データで回帰・分類の独自予測モデルを自動学習するのは AutoML、大規模モデル学習用の計算基盤は AI Hypercomputer です。"
+        },
+        {
+          "scenarioKeyword": "独自データでカスタム ML モデルを最小コーディングで自動構築",
+          "recommendedService": "AutoML（Agent Platform 上）",
+          "reasonJa": "自社のラベル付きデータ（独自の不良品画像や顧客解約履歴など）を使い、機械学習の深いコードを書かずに高精度な独自モデルをトレーニング・デプロイできます。",
+          "examTrapJa": "引っ掛け：一般的な物体認識・文字抽出なら事前学習済みの Cloud Vision API、高度な独自アルゴリズム制御が必要ならカスタムトレーニング、SQL だけで完結なら BigQuery ML です。"
+        },
+        {
+          "scenarioKeyword": "データアナリストが SQL だけで DWH 上の予測・分類モデルを作成",
+          "recommendedService": "BigQuery ML",
+          "reasonJa": "BigQuery 内のデータを外部へ移動することなく、慣れ親しんだ SQL 文だけで需要予測・顧客セグメント分類・異常検知モデルを学習・推論でき、開発時間を大幅短縮できます。",
+          "examTrapJa": "引っ掛け：「Python や ML 専任チームがいないが、データウェアハウスの表データで予測したい」という設問の定番正解です。画像・音声認識には AutoML や専用 API を選びます。"
+        },
+        {
+          "scenarioKeyword": "一般的な画像内の物体・ロゴ・手書き文字（OCR）・有害画像の検出",
+          "recommendedService": "Cloud Vision API",
+          "reasonJa": "学習データ不要・API 呼び出しだけで即座に画像解析を組み込める事前トレーニング済み API です。スキャン帳票の文字抽出や UGC 画像の安全性チェックに最適です。",
+          "examTrapJa": "引っ掛け：「自社工場特有の部品キズを独自ラベルで分類したい」など汎用 API では対応できない固有判定は AutoML（カスタムモデル）を選びます。"
+        },
+        {
+          "scenarioKeyword": "Web・チャット・ドキュメントをリアルタイムで多言語翻訳",
+          "recommendedService": "Cloud Translation API",
+          "reasonJa": "事前トレーニング済み API で100以上の言語間を高速翻訳できます。グローバル顧客サポートや多言語 EC サイトの立ち上げ工数を大幅に削減します。",
+          "examTrapJa": "引っ掛け：音声データをテキスト化する場合は Speech-to-Text API、テキストを自然な音声で読み上げる場合は Text-to-Speech API であり、用途の取り違えに注意です。"
+        },
+        {
+          "scenarioKeyword": "通話録音や会議音声の自動文字起こし・リアルタイム字幕生成",
+          "recommendedService": "Speech-to-Text API",
+          "reasonJa": "事前学習済みの音声認識 API により、ノイズが多いコールセンター音声や多言語の会議録音をテキスト変換できます。そのまま検索・要約・分析に連携可能です。",
+          "examTrapJa": "引っ掛け：「読み上げ音声を生成したい」場合は Text-to-Speech API、「他言語の文章に訳したい」場合は Cloud Translation API（文字起こし＋翻訳なら併用）です。"
+        },
+        {
+          "scenarioKeyword": "大規模 LLM 学習や高負荷推論を支える最適化計算基盤",
+          "recommendedService": "AI Hypercomputer（TPU / GPU）",
+          "reasonJa": "Google 独自の TPU や最新 GPU、高速ネットワーク、最適化ソフトウェア、柔軟な予約モデル（DWS 等）を一体設計した大規模 AI 向けスーパーコンピューティング基盤です。",
+          "examTrapJa": "引っ掛け：「事前学習済みモデルを少し業務アプリに組み込みたい」場合に AI Hypercomputer を選ぶのは過剰です。大規模な独自学習・高スループット推論インフラが必要なときの選択肢です。"
+        }
+      ],
+      "comparisonTable": {
+        "title": "AI / ML / 生成AI サービス 比較早見表",
+        "headers": [
+          "製品",
+          "アプローチ",
+          "強み",
+          "代表ユースケース"
+        ],
+        "rows": [
+          [
+            "Gemini Enterprise Agent Platform",
+            "統合 AI 基盤",
+            "モデル・エージェントの構築／評価／統制を一元化",
+            "全社 AI エージェント運用・RAG 業務アプリ"
+          ],
+          [
+            "Agent Studio",
+            "ローコード構築",
+            "UI ベースでプロンプト・エージェントを迅速試作",
+            "社内ヘルプデスク試作・業務自動化 PoC"
+          ],
+          [
+            "AutoML",
+            "自動 ML 学習",
+            "独自データから最小コードで高精度モデル作成",
+            "独自の製品外観検査・自社固有カテゴリの分類"
+          ],
+          [
+            "BigQuery ML",
+            "SQL ベース ML",
+            "データ移動不要・SQL スキルだけで予測モデル作成",
+            "解約予測・需要予測・売上異常検知"
+          ],
+          [
+            "Cloud Vision API",
+            "事前学習済み API",
+            "モデル学習不要・即座に画像認識／OCR を統合",
+            "領収書 OCR・商品画像タグ付け・不適切画像検出"
+          ],
+          [
+            "Cloud Translation API",
+            "事前学習済み API",
+            "100以上の言語を高精度・高速に動的翻訳",
+            "多言語チャットサポート・マニュアル翻訳"
+          ],
+          [
+            "Speech-to-Text API",
+            "事前学習済み API",
+            "音声からテキストへ高精度にリアルタイム変換",
+            "コールセンター文字起こし・会議字幕生成"
+          ],
+          [
+            "AI Hypercomputer",
+            "AI 計算インフラ",
+            "TPU / GPU・高速網・DWS を統合した極大スケーリング",
+            "基盤モデルの事前学習・大規模推論基盤"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "M4",
+      "sectionId": "S2",
+      "titleJa": "データ分析・BI＆ストリーミング基盤",
+      "subtitleJa": "蓄積・取り込み・ETL・可視化をパイプライン全体で結びつける",
+      "colorHex": "#1A73E8",
+      "decisionRules": [
+        {
+          "scenarioKeyword": "サーバー管理ゼロで大規模データを SQL 分析する中核 DWH",
+          "recommendedService": "BigQuery",
+          "reasonJa": "データ蓄積から超高速 SQL 集計、外部テーブル参照、BigQuery ML までを統合し、データエンジニアリングの運用負荷を抑えて意思決定を高速化します。",
+          "examTrapJa": "引っ掛け：リアルタイムのメッセージ中継・緩衝材は Pub/Sub、ストリーム変換処理は Dataflow であり、BigQuery は最終的な蓄積と分析（OLAP）の要です。"
+        },
+        {
+          "scenarioKeyword": "AWS S3 や Azure Blob 上のデータを移動せず横断 SQL 分析",
+          "recommendedService": "BigQuery Omni",
+          "reasonJa": "他社クラウドに保存されたデータに対してその場で分析エンジンを実行し、集計結果だけを共有します。大容量データのコピー工数・転送費・データ重複リスクを抑えます。",
+          "examTrapJa": "引っ掛け：他社クラウドの「コンテナ／Kubernetes クラスタの統合管理」は GKE Enterprise、「データを動かさないマルチクラウド SQL 分析」は BigQuery Omni です。"
+        },
+        {
+          "scenarioKeyword": "全社共通の KPI 定義とガバナンスを備えたエンタープライズ BI",
+          "recommendedService": "Looker",
+          "reasonJa": "セマンティック層（LookML）で売上や利益率の計算式を一元定義し、「部門ごとに数字が違う」問題を防ぎます。権限管理や自社アプリへの組み込み BI にも対応します。",
+          "examTrapJa": "引っ掛け：「無料で素早く簡易グラフを共有したい」だけなら Looker Studio、「指標定義の統一（信頼できる唯一の情報源）・ガバナンス・組み込み BI」が Looker です。"
+        },
+        {
+          "scenarioKeyword": "無料で素早くレポート・ダッシュボードを作成して共有",
+          "recommendedService": "Looker Studio",
+          "reasonJa": "BigQuery やスプレッドシートなどにすぐ接続し、専門知識なしでインタラクティブなグラフを作成・共有できる軽量セルフサービス BI ツールです。",
+          "examTrapJa": "引っ掛け：大規模組織の厳密な KPI 統制・バージョン管理・API 連携・埋め込み分析が問われる問題では、Looker Studio ではなく Looker が正解です。"
+        },
+        {
+          "scenarioKeyword": "大量イベント・IoT 通知を疎結合かつ欠損なく非同期受信",
+          "recommendedService": "Pub/Sub",
+          "reasonJa": "送信側と受信側を切り離し、突発的なスパイクを吸収してグローバル規模でメッセージを確実に配送します。ストリーミングパイプラインの標準的な入口です。",
+          "examTrapJa": "引っ掛け：Pub/Sub は「データの変換・集計・重複排除」を本格処理する場所ではありません。変換やウィンドウ集計は後段の Dataflow が担当します。"
+        },
+        {
+          "scenarioKeyword": "リアルタイムとバッチを単一コードで処理するサーバーレス ETL",
+          "recommendedService": "Dataflow",
+          "reasonJa": "オープンソースの Apache Beam をベースに、Pub/Sub からのストリーミング変換や大量ファイルのバッチ処理を、サーバー管理と自動スケーリング込みで実行できます。",
+          "examTrapJa": "引っ掛け：既存の Apache Spark / Hadoop コード資産をそのまま移したい場合は Managed Service for Apache Spark、新規の統合ストリーミング／バッチ ETL は Dataflow です。"
+        },
+        {
+          "scenarioKeyword": "既存の Apache Spark / Hadoop ジョブ資産をクラウドへ移行・実行",
+          "recommendedService": "Managed Service for Apache Spark",
+          "reasonJa": "旧 Dataproc を統合・改称したマネージド基盤で、クラスタ型とクラスタ管理不要のサーバーレス型の両方を提供します。既存 PySpark / Hadoop 資産を低負荷で移行できます。",
+          "examTrapJa": "引っ掛け：SQL だけで済む分析なら BigQuery、新規のリアルタイム・ストリーム ETL なら Dataflow。既存 Spark / Hadoop の「移行・継続活用」が本製品の決め手です。"
+        }
+      ],
+      "comparisonTable": {
+        "title": "分析・BI・ストリーミング製品 比較早見表",
+        "headers": [
+          "製品",
+          "役割",
+          "強み",
+          "代表ユースケース"
+        ],
+        "rows": [
+          [
+            "BigQuery",
+            "DWH / SQL 分析",
+            "サーバーレス・ペタバイト対応・ML 内蔵",
+            "全社データ基盤・ログ分析・経営レポート集計"
+          ],
+          [
+            "BigQuery Omni",
+            "マルチクラウド分析",
+            "AWS / Azure 上のデータを移動せず SQL 分析",
+            "複数クラウド横断の売上統合・転送コスト削減"
+          ],
+          [
+            "Looker",
+            "エンタープライズ BI",
+            "LookML で指標定義統一・厳密な権限・組み込み可",
+            "全社 KPI ガバナンス・顧客向け組み込み分析"
+          ],
+          [
+            "Looker Studio",
+            "軽量 BI / 可視化",
+            "無料・直感的操作で素早くレポート共有",
+            "部門内の定例ダッシュボード・PoC 可視化"
+          ],
+          [
+            "Pub/Sub",
+            "非同期メッセージング",
+            "疎結合・高耐久・スパイク吸収・グローバル配信",
+            "IoT イベント取り込み・マイクロサービス連携"
+          ],
+          [
+            "Dataflow",
+            "統合 ETL（Beam）",
+            "ストリーム＋バッチ統一・フルマネージド自動拡張",
+            "リアルタイム異常検知・クリックログ整形→BigQuery"
+          ],
+          [
+            "Managed Service for Apache Spark",
+            "Spark / Hadoop 基盤",
+            "旧 Dataproc。既存資産の移行＋サーバーレス実行",
+            "オンプレ Hadoop/Spark のモダナイゼーション"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "M5",
+      "sectionId": "S5",
+      "titleJa": "セキュリティ・ネットワーク＆AI防御",
+      "subtitleJa": "境界防御・ゼロトラスト・暗号化・SecOps・LLM保護を層ごとに選ぶ",
+      "colorHex": "#C62828",
+      "decisionRules": [
+        {
+          "scenarioKeyword": "外部公開 Web アプリへの DDoS・SQLi・XSS 攻撃の遮断（WAF）",
+          "recommendedService": "Cloud Armor",
+          "reasonJa": "Cloud Load Balancing のエッジで動作し、大量アクセスによる DDoS 攻撃や SQL インジェクション・XSS などのアプリケーション層攻撃、地域／IP ベースの遮断を行います。",
+          "examTrapJa": "引っ掛け：社内ユーザーの「アプリ／SSH ログイン時の本人確認・ゼロトラスト制御」は Identity-Aware Proxy（IAP）。インターネットからの攻撃遮断（WAF/DDoS）が Cloud Armor です。"
+        },
+        {
+          "scenarioKeyword": "VPN 不要で ID・端末状態に基づきアプリや VM へゼロトラスト接続",
+          "recommendedService": "Identity-Aware Proxy (IAP)",
+          "reasonJa": "従来の境界型 VPN に依存せず、アクセス元のユーザー ID とコンテキスト（端末安全性など）を毎リクエスト検証し、社内 Web アプリや VM（SSH/RDP）への安全なアクセスを実現します。",
+          "examTrapJa": "引っ掛け：拠点ネットワーク同士を IPsec で接続するのが Cloud VPN、個人／端末ごとのアプリ単位のゼロトラスト認証認可ゲートウェイが IAP です。"
+        },
+        {
+          "scenarioKeyword": "オンプレミス〜Google Cloud 間のプライベート接続選定",
+          "recommendedService": "Cloud VPN / Cloud Interconnect",
+          "reasonJa": "公衆インターネット経由の暗号化（IPsec）で安価・迅速に接続するなら Cloud VPN（高可用性は HA VPN）、インターネット非経由の専用物理回線で高帯域・低遅延・SLA を求めるなら Cloud Interconnect です。",
+          "examTrapJa": "引っ掛け：暗号化通信（Encryption in Transit）に使う「TLS/SSL 証明書の発行・自動更新」は Certificate Manager が担当します。VPN と専用線はコスト・帯域・遅延・SLA で選び分けます。"
+        },
+        {
+          "scenarioKeyword": "処理中・メモリ上（In Use）の機密データをクラウド運用者からも隔離",
+          "recommendedService": "Confidential Computing",
+          "reasonJa": "保存中（At Rest）や通信中（In Transit）だけでなく、CPU 上で「計算・処理している最中のメモリ（In Use）」もハードウェア技術で暗号化・隔離して保護します。",
+          "examTrapJa": "引っ掛け：医療・金融などで「データ処理中も平文をメモリ上で晒したくない」が出たら Confidential Computing。単なる保存データの暗号化（標準自動適用）や PII マスキングとは別物です。"
+        },
+        {
+          "scenarioKeyword": "氏名・マイナンバー・クレカ番号などの機密情報（PII）自動検出・マスキング",
+          "recommendedService": "Sensitive Data Protection",
+          "reasonJa": "旧 Cloud DLP。ストレージや DB、入力テキスト内に潜む個人情報を自動スキャン・分類し、マスキング・置換・トークン化（匿名化／仮名化）して漏えいリスクを減らします。",
+          "examTrapJa": "引っ掛け：機密データの「発見とマスキング」が Sensitive Data Protection、LLM プロンプト／応答時のインジェクション防御まで含む実行時ガードレールが Model Armor です。"
+        },
+        {
+          "scenarioKeyword": "クラウド環境全体の設定ミス・脆弱性・コンプライアンス違反を継続診断",
+          "recommendedService": "Security Command Center (SCC)",
+          "reasonJa": "公開バケットや過剰権限、脆弱性、攻撃経路を先回りで検知して可視化する CSPM 基盤です。Compliance Manager による監査準拠確認や AI Protection による AI 資産管理も担います。",
+          "examTrapJa": "引っ掛け：SCC は「クラウド構成や態勢のリスク発見・管理（予防／姿勢管理）」が主務。膨大なログを集約して侵入を調査・自動対応する SIEM/SOAR 基盤は Google Security Operations です。"
+        },
+        {
+          "scenarioKeyword": "大規模ログでの脅威検知・インシデント自動対応＆最新攻撃者情報",
+          "recommendedService": "Google Security Operations / Google Threat Intelligence",
+          "reasonJa": "Google SecOps（旧 Chronicle）は高速 SIEM/SOAR で大量ログの相関分析・自動調査対応（Gemini 連携）を担い、Google Threat Intelligence は Google＋Mandiant＋VirusTotal 統合の脅威情報を提供します。",
+          "examTrapJa": "引っ掛け：「Mandiant の最前線知見＋VirusTotal のマルウェア情報＋Google の可視性」の3要素が見えたら Google Threat Intelligence。「ログ集約・相関検知・プレイブック自動対応」が SecOps です。"
+        },
+        {
+          "scenarioKeyword": "LLM アプリへのプロンプトインジェクション・機密漏えい・有害出力の遮断",
+          "recommendedService": "Model Armor（AI Protection）",
+          "reasonJa": "SCC の AI Protection の中核機能であり、モデル非依存で入力プロンプトと生成応答をリアルタイム検査します。ジェイルブレイク、悪性 URL、個人情報流出を実行時にブロックします。",
+          "examTrapJa": "引っ掛け：従来型 Web アプリの SQLi / XSS や DDoS 対策は Cloud Armor、LLM / エージェント型 AI へのプロンプト攻撃・応答ガードレールが Model Armor です。"
+        }
+      ],
+      "comparisonTable": {
+        "title": "セキュリティ・ネットワーク・AI防御 比較早見表",
+        "headers": [
+          "製品",
+          "防御レイヤー / 役割",
+          "強み",
+          "代表ユースケース"
+        ],
+        "rows": [
+          [
+            "Cloud Armor",
+            "エッジ防御（WAF / DDoS）",
+            "L3〜L7 の攻撃・不正ボットをエッジで遮断",
+            "公開 EC サイトの DDoS・SQLi / XSS 対策"
+          ],
+          [
+            "Identity-Aware Proxy (IAP)",
+            "ゼロトラスト接続",
+            "VPN 不要で ID・コンテキスト単位のアクセス制御",
+            "リモート社員の社内アプリ・SSH 安全接続"
+          ],
+          [
+            "Cloud VPN",
+            "ハイブリッド接続（IPsec）",
+            "インターネット経由・暗号化・低コストで迅速開通",
+            "小中規模拠点や検証環境のオンプレ接続"
+          ],
+          [
+            "Cloud Interconnect",
+            "ハイブリッド接続（専用線）",
+            "インターネット非経由・高帯域・低遅延・SLA あり",
+            "基幹データ大容量転送・厳格な規制要件"
+          ],
+          [
+            "Certificate Manager",
+            "通信中暗号化（TLS）",
+            "SSL/TLS 証明書の発行・配備・自動更新を省力化",
+            "多数ドメインの HTTPS 証明書期限切れ防止"
+          ],
+          [
+            "Confidential Computing",
+            "処理中暗号化（In Use）",
+            "メモリ上のデータもハードウェア隔離で暗号化",
+            "金融・医療・機密連携の厳格な計算保護"
+          ],
+          [
+            "Sensitive Data Protection",
+            "データ分類・匿名化",
+            "PII の自動検出・マスキング・トークン化",
+            "分析前データの個人情報マスク・漏えい監査"
+          ],
+          [
+            "Security Command Center",
+            "CSPM / 態勢・AI 資産管理",
+            "設定ミス・脆弱性・攻撃経路・準拠状況を可視化",
+            "公開バケット防止・コンプライアンス監査"
+          ],
+          [
+            "Google Security Operations",
+            "SIEM / SOAR（SOC）",
+            "大規模ログ高速検索・自動検知・プレイブック対応",
+            "全社セキュリティ監視・インシデント調査"
+          ],
+          [
+            "Google Threat Intelligence",
+            "脅威インテリジェンス",
+            "Google＋Mandiant＋VirusTotal 統合の知見",
+            "標的型攻撃の先回り警戒・アラート情報拡充"
+          ],
+          [
+            "Model Armor / AI Protection",
+            "生成AI / エージェント防御",
+            "プロンプト＆応答のリアルタイム検査（モデル非依存）",
+            "社内 LLM チャットの間接インジェクション遮断"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "M6",
+      "sectionId": "S6",
+      "titleJa": "運用・オブザーバビリティ・SRE＆コスト管理",
+      "subtitleJa": "障害の迅速特定・GPU最適予約・予算統制・信頼性指標を使い分ける",
+      "colorHex": "#2E7D32",
+      "decisionRules": [
+        {
+          "scenarioKeyword": "CPU 使用率・応答遅延・稼働状況の定量監視とアラート通知",
+          "recommendedService": "Cloud Monitoring",
+          "reasonJa": "インフラやアプリのメトリクス（時系列数値）を収集してダッシュボード化し、Four Golden Signals（レイテンシ・トラフィック・エラー・飽和）に基づくしきい値アラートを自動通知します。",
+          "examTrapJa": "引っ掛け：エラーメッセージ本文や監査証跡の記録・検索は Cloud Logging、数値傾向の可視化としきい値通知が Cloud Monitoring です。"
+        },
+        {
+          "scenarioKeyword": "システム／監査ログの集約・全文検索・長期保存・外部転送",
+          "recommendedService": "Cloud Logging",
+          "reasonJa": "全サービスのアプリログや「誰がいつ設定変更したか」の監査ログを改ざん耐性を備えて集約します。ログシンクで Cloud Storage（長期保管）や BigQuery（分析）へ出力できます。",
+          "examTrapJa": "引っ掛け：例外を種類別に自動グルーピングして通知するなら Error Reporting、リクエスト全体の遅延経路を追うなら Cloud Trace です。"
+        },
+        {
+          "scenarioKeyword": "マイクロサービス間のどこで処理が遅くなっているか特定",
+          "recommendedService": "Cloud Trace",
+          "reasonJa": "分散トレーシングにより、1つのユーザーリクエストが複数サービスや DB を通過する際の各区間の所要時間を可視化し、遅延ボトルネックを迅速に突き止めます。",
+          "examTrapJa": "引っ掛け：サービスを「またぐ」遅延区間特定は Cloud Trace、単一アプリ「内部の」関数別 CPU・メモリ消費分析は Cloud Profiler です。"
+        },
+        {
+          "scenarioKeyword": "本番稼働中コードで CPU・メモリ消費が重い関数を継続特定",
+          "recommendedService": "Cloud Profiler",
+          "reasonJa": "低オーバーヘッドで本番アプリの CPU 時間やメモリ割り当てを継続計測し、フレームグラフで改善効果の大きいコードを特定して性能向上とインフラ費削減につなげます。",
+          "examTrapJa": "引っ掛け：ネットワーク経由のサービス間レイテンシ調査は Cloud Trace、コード内部のリソース消費ボトルネック発見が Cloud Profiler です。"
+        },
+        {
+          "scenarioKeyword": "本番アプリのクラッシュ・例外の自動集約と新規発生アラート",
+          "recommendedService": "Error Reporting",
+          "reasonJa": "稼働中の複数クラウドサービスやアプリから発生するエラー・スタックトレースを自動解析・グループ化し、同一原因の重複通知を防ぎながら新規エラーや再発を即時通知します。",
+          "examTrapJa": "引っ掛け：生ログの全件検索や長期監査保管は Cloud Logging。開発チームが「今すぐ直すべきクラッシュ一覧」を把握するのが Error Reporting です。"
+        },
+        {
+          "scenarioKeyword": "希少な GPU / TPU を全ノード一括確保や期間指定で予約調達",
+          "recommendedService": "Dynamic Workload Scheduler (DWS)",
+          "reasonJa": "Flex Start モードでは必要数の GPU/TPU が揃うまでキュー待機し一括プロビジョニング（最大7日間プリエンプト不可）、カレンダーモードでは1〜90日前に開始・終了時刻付きで容量予約できます。",
+          "examTrapJa": "引っ掛け：Spot VMs は安価ですがいつでも中断（プリエンプト）される可能性があります。AI 学習等で「全ノード揃えて中断なく一定期間走らせたい」場合は DWS を選びます。"
+        },
+        {
+          "scenarioKeyword": "クラウド費の予算超過の早期検知とリソース消費上限の強制",
+          "recommendedService": "予算アラート（Budget Alerts）/ 割り当て（Quotas）",
+          "reasonJa": "Budget Alerts は実績や予測費用がしきい値を超えた際にメールや Pub/Sub へ通知します。Quotas はプロジェクト単位の API 呼出数や VM 数上限を制限し意図せぬ暴走や過剰請求を防ぎます。",
+          "examTrapJa": "引っ掛け（超頻出）：デフォルトの予算アラートは「通知するだけ」でリソースを自動停止しません。自動停止には Pub/Sub＋コード連携が必要、物理的な上限ロックは Quotas です。"
+        },
+        {
+          "scenarioKeyword": "サービスの信頼性を数値で合意し開発速度と安定性を両立",
+          "recommendedService": "SLI / SLO / SLA（SRE）",
+          "reasonJa": "SLI は実測指標（成功率やレイテンシ）、SLO は社内目標値（未達余地＝エラーバジェットでリリース判断）、SLA は顧客との契約約束（未達時の返金クレジット等）と階層管理します。",
+          "examTrapJa": "引っ掛け：常に「SLO は SLA より厳しく設定」します（例：SLA 99.9%、SLO 99.95%）。また 100% 稼働目標は革新速度を止めコストが青天井になるため避けるのが SRE の原則です。"
+        }
+      ],
+      "comparisonTable": {
+        "title": "オブザーバビリティ・SRE・コスト管理 比較早見表",
+        "headers": [
+          "製品 / 概念",
+          "カテゴリ",
+          "強み",
+          "代表ユースケース"
+        ],
+        "rows": [
+          [
+            "Cloud Monitoring",
+            "メトリクス監視",
+            "ダッシュボード・稼働率チェック・アラート通知",
+            "Four Golden Signals 監視・障害即時検知"
+          ],
+          [
+            "Cloud Logging",
+            "ログ管理",
+            "監査・アプリログ集約・検索・長期保管シンク",
+            "セキュリティ監査証跡・過去障害のログ調査"
+          ],
+          [
+            "Cloud Trace",
+            "分散トレーシング",
+            "サービス横断のリクエスト遅延箇所を可視化",
+            "API 応答遅延の原因マイクロサービス特定"
+          ],
+          [
+            "Cloud Profiler",
+            "継続プロファイリング",
+            "低負荷で本番コードの CPU・メモリ負荷を特定",
+            "重い関数の最適化・コンピュート課金削減"
+          ],
+          [
+            "Error Reporting",
+            "エラー集約・通知",
+            "クラッシュ例外を自動グルーピングし重複排除",
+            "リリース直後の新規バグ検知・優先修正"
+          ],
+          [
+            "Dynamic Workload Scheduler",
+            "AI 容量スケジュール",
+            "GPU / TPU の一括起動（Flex Start）・事前予約（Calendar）",
+            "大規模 AI 学習・推論ノードの確実な確保"
+          ],
+          [
+            "予算アラート / Quotas",
+            "コスト・上限統制",
+            "超過通知（Budget）と消費上限ブロック（Quotas）",
+            "部門別 FinOps 統制・開発環境の誤作成抑止"
+          ],
+          [
+            "SLI / SLO / SLA",
+            "SRE 信頼性指標",
+            "実測（SLI）→目標（SLO）→契約（SLA）で運用合意",
+            "エラーバジェットに基づくリリース判断"
+          ]
+        ]
+      }
+    }
+  ]
+}

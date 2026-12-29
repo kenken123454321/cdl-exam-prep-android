@@ -1,0 +1,1227 @@
+{
+  "section": {
+    "id": "S5",
+    "number": 5,
+    "titleJa": "Google Cloud で実現する信頼とセキュリティ",
+    "titleEn": "Trust and Security with Google Cloud",
+    "shortTitleJa": "信頼とセキュリティ",
+    "weightPercent": 18,
+    "mockQuestionCount": 9,
+    "summaryJa": "サイバー脅威と責任共有モデル、ゼロトラストや暗号化の基礎から、Security Command Center・Google Security Operations・Model Armor 等の最新 AI セキュリティ、主権とコンプライアンスまでを学びます。",
+    "colorHex": "#C62828"
+  },
+  "lessons": [
+    {
+      "id": "S5_L1",
+      "sectionId": "S5",
+      "order": 1,
+      "title": "5.1 クラウド セキュリティの基礎原則と脅威",
+      "estimatedMinutes": 8,
+      "overview": "クラウド活用が加速する中、DDoS やランサムウェア、設定ミス、さらには LLM への攻撃まで脅威は多様化しています。オンプレミスとクラウドの違いを踏まえた責任共有モデル、CIA の三要素、ゼロトラスト、暗号化の 3 状態、認証・認可・監査といった基本原則を押さえましょう。",
+      "keyPoints": [
+        {
+          "heading": "主なサイバーセキュリティ脅威とビジネス影響",
+          "body": "サービス停止を狙う「DDoS」、データを暗号化して身代金を要求する「ランサムウェア」、計算資源を不正利用して高額請求を生む「クリプトマイニング」、情報窃取や破壊を行う「マルウェア／ウイルス」、認証情報を騙し取る「フィッシング」が代表例です。さらにクラウド特有の「設定ミス」、侵害経路となる「安全でないサードパーティ システム」、災害などの「物理的損傷」、プロンプトインジェクション等の「LLM 攻撃」は、売上損失・法的制裁・ブランド毀損へ直結します。"
+        },
+        {
+          "heading": "責任共有モデルと管理策・コンプライアンス",
+          "body": "クラウドでは安全を「Google と顧客で分担」します。Google は物理施設・ネットワーク・基盤ハードウェアの安全性（クラウド“の”セキュリティ）を担保し、顧客はデータ分類・IAM 権限・OS パッチ（IaaS の場合）・アプリ設定（クラウド“内”のセキュリティ）に責任を持ちます。どのモデル（IaaS / PaaS / SaaS）を選んでも、自社のデータ保護とコンプライアンス最終責任は常に顧客側に残ります。"
+        },
+        {
+          "heading": "CIA の三要素とゼロトラスト・基本原則",
+          "body": "セキュリティの柱は「機密性（Confidentiality：許可者のみ閲覧可）」「完全性（Integrity：不正改ざんされない）」「可用性（Availability：必要な時に使える）」です。実践原則として、ネットワーク境界を盲信せず毎回検証する「ゼロトラスト アーキテクチャ」、業務に必要な最小限の権限のみを与える「最小権限の原則」、特権アクセス統制、DLP（データ損失防止）、セキュア バイ デフォルト、ファイアウォール、そして被害からの復旧力（サイバー レジリエンス）を組み合わせます。"
+        },
+        {
+          "heading": "データの3つの暗号化状態（Confidential Computing を含む）",
+          "body": "Google Cloud はデフォルトで「保存時（at rest）」と「転送中（in transit）」のデータを暗号化します。さらに機密性の高い金融・医療ワークロードでは、メモリ上で演算処理中のデータまで保護する「使用中（in use）」の暗号化＝「Confidential Computing」を活用することで、極めて高いデータ保護水準を達成できます。"
+        },
+        {
+          "heading": "認証・認可・監査（IAM / MFA）と SecOps 基本用語",
+          "body": "「認証（Authentication）」は本人確認（パスワード＋多要素認証 MFA / 2SV）、「認可（Authorization）」は許可された操作範囲の判定（IAM ロール付与）、「監査（Auditing）」は誰がいつ何をしたかの証跡記録です。運用面では、環境全体の防御健全性を示す「セキュリティ ポスチャー」、攻撃者動向を把握する「脅威インテリジェンス」、検知後に迅速封じ込めを行う「脅威対応」の3要素が SecOps の基盤になります。"
+        }
+      ],
+      "comparisonTable": {
+        "title": "オンプレミスとクラウドの責任共有モデル",
+        "headers": [
+          "セキュリティ レイヤー",
+          "オンプレミス",
+          "IaaS（Compute Engine）",
+          "PaaS（Cloud Run 等）",
+          "SaaS"
+        ],
+        "rows": [
+          [
+            "データ分類・機密情報管理・アクセス方針",
+            "顧客",
+            "顧客",
+            "顧客",
+            "顧客"
+          ],
+          [
+            "ID / IAM 権限・アプリケーション構成",
+            "顧客",
+            "顧客",
+            "顧客",
+            "顧客（一部設定）"
+          ],
+          [
+            "ゲスト OS パッチ・ランタイム・ミドルウェア",
+            "顧客",
+            "顧客",
+            "Google",
+            "Google"
+          ],
+          [
+            "ネットワーク制御・仮想化基盤",
+            "顧客",
+            "共有／Google",
+            "Google",
+            "Google"
+          ],
+          [
+            "物理データセンター・サーバー・ハードウェア",
+            "顧客",
+            "Google",
+            "Google",
+            "Google"
+          ]
+        ]
+      },
+      "examTips": [
+        "責任共有モデルで迷ったら「自社のデータ・顧客のアカウント権限（IAM）・設定ミス」は IaaS/PaaS/SaaS を問わず常に顧客責任と覚えておきましょう。",
+        "暗号化の3状態では「メモリ上の演算データまで守る＝使用中の暗号化＝Confidential Computing」という対応関係が超頻出です。",
+        "認証（誰であるか：MFA/2SV）・認可（何ができるか：IAM）・監査（何をしたか：ログ）の区別をシナリオ問題で瞬時に判別できるようにしましょう。",
+        "「計算リソースが乗っ取られて請求額が急増」はクリプトマイニング、「データの改ざん防止」は CIA の「完全性」の典型キーワードです。"
+      ],
+      "keyTerms": [
+        "責任共有モデル",
+        "CIA の三要素（機密性・完全性・可用性）",
+        "ゼロトラスト アーキテクチャ",
+        "最小権限／特権アクセス",
+        "Confidential Computing（使用中の暗号化）",
+        "認証・認可・監査（MFA / IAM）",
+        "サイバー レジリエンス",
+        "セキュリティ ポスチャー／脅威インテリジェンス"
+      ]
+    },
+    {
+      "id": "S5_L2",
+      "sectionId": "S5",
+      "order": 2,
+      "title": "5.2 AI スタック保護・脅威対策・SecOps プラットフォーム",
+      "estimatedMinutes": 8,
+      "overview": "Google Cloud は独自ハードウェアから AI エージェント層に至るまで「セキュア バイ デザイン」で設計されています。さらに Security Command Center・Google Threat Intelligence・Google Security Operations に加え、AI 自体を守り AI で運用を加速する最新ソリューションを整理しましょう。",
+      "keyPoints": [
+        {
+          "heading": "セキュア バイ デザインなクラウド基盤",
+          "body": "Google Cloud の信頼の土台は、物理セキュリティを備えた独自データセンター、専用設計のサーバーとグローバル ネットワーク、そしてカスタム セキュリティ ハードウェア／ソフトウェア（ファームウェア検証やルート オブ トラストを担う独自チップ等）にあります。多層防御が基盤設計に最初から組み込まれています。"
+        },
+        {
+          "heading": "AI スタック全層のセキュリティ",
+          "body": "生成 AI やエージェント AI を安全に活用するには、モデル単体ではなく「インフラ・データ・モデル・プラットフォーム・エージェント」の全層を一貫して保護する必要があります。学習データの機密保護やアクセス制御、モデル改ざん防止、エージェントが呼べる外部ツール権限の制限までライフサイクル全体で統制します。"
+        },
+        {
+          "heading": "Security Command Center と AI Protection / Model Armor",
+          "body": "「Security Command Center（SCC）」は Google Cloud 環境全体の設定ミス・脆弱性・公開バケット・攻撃経路を先回りで発見し、優先順位付けと修復を支援します。さらに SCC に統合された「AI Protection」は AI 資産とリスクを可視化し、「Model Armor」は LLM アプリへのプロンプトと生成応答をリアルタイム検査して、プロンプトインジェクションや機密漏えい・有害出力を防ぎます。"
+        },
+        {
+          "heading": "Google Threat Intelligence の圧倒的な可視性",
+          "body": "「Google Threat Intelligence」は、(1) Google 自身が持つ世界中の脅威シグナル、(2) 最前線のインシデント対応経験を持つ Mandiant の実践的インテリジェンス、(3) 世界規模のクラウドソーシング検出プラットフォーム VirusTotal のデータを統合し、未知の攻撃や標的型攻撃に備える高精度な脅威情報を提供します。"
+        },
+        {
+          "heading": "Google Security Operations と Gemini による AI 支援 SecOps",
+          "body": "「Google Security Operations（Google SecOps、旧 Chronicle）」は膨大なセキュリティ テレメトリを一元的に取り込み、脅威の検出・調査・自動対応を高速化する統合 SecOps プラットフォームです。そこに統合された「Gemini in Google Security Operations」が、アラートの要約・初期トリアージ・自然言語での調査クエリ・対応プレイブック提案を行うことで、SOC アナリストの負荷を大幅に減らし対応時間を短縮します。"
+        }
+      ],
+      "comparisonTable": {
+        "title": "主要セキュリティ・AI 保護ソリューションの役割比較",
+        "headers": [
+          "ソリューション",
+          "主な機能・仕組み",
+          "ビジネス価値・ユースケース"
+        ],
+        "rows": [
+          [
+            "Security Command Center（SCC）",
+            "設定ミス・脆弱性・リスクの事前検出と優先順位付け",
+            "クラウド環境のセキュリティ ポスチャー改善と侵入予防"
+          ],
+          [
+            "Google Threat Intelligence",
+            "Google＋Mandiant＋VirusTotal の統合脅威情報",
+            "最新の攻撃手口・標的型脅威への先手防御"
+          ],
+          [
+            "Google Security Operations",
+            "ログ・テレメトリの一元収集・検出・自動対応（統合 SecOps）",
+            "サイロ化した監視ツールを統合し、調査と復旧を高速化"
+          ],
+          [
+            "Gemini in Google SecOps",
+            "AI によるケース要約・自然言語調査・トリアージ支援",
+            "SOC 人材不足の解消と MTTR（平均復旧時間）短縮"
+          ],
+          [
+            "AI Protection（SCC 機能）",
+            "AI 資産の発見・データ／モデル／エージェント全層のリスク監視",
+            "シャドー AI の把握と組織全体の AI ガバナンス強化"
+          ],
+          [
+            "Model Armor",
+            "LLM 入力プロンプトと出力応答のリアルタイム検査",
+            "プロンプトインジェクション・機密情報漏えい・不適切出力の防止"
+          ]
+        ]
+      },
+      "examTips": [
+        "SCC（プロアクティブな設定ミス・脆弱性管理）と Google Security Operations（テレメトリ統合による脅威検出・インシデント対応）の役割分担は定番のひっかけポイントです。",
+        "「Google の可視性＋Mandiant＋VirusTotal」の3要素が見えたら Google Threat Intelligence を即答しましょう。",
+        "「LLM チャットボットへのプロンプトインジェクション対策や回答からの機密漏えい遮断」は Model Armor の代表ユースケースです。",
+        "「SOC チームの調査負担を減らし、自然言語で脅威ハンティングやアラート要約をしたい」なら Gemini in Google Security Operations を選びます。"
+      ],
+      "keyTerms": [
+        "セキュア バイ デザイン",
+        "AI スタック全層の保護",
+        "Security Command Center（SCC）",
+        "Google Threat Intelligence（Mandiant / VirusTotal）",
+        "Google Security Operations",
+        "Gemini in Google Security Operations",
+        "AI Protection",
+        "Model Armor"
+      ]
+    },
+    {
+      "id": "S5_L3",
+      "sectionId": "S5",
+      "order": 3,
+      "title": "5.3 ネットワーク・データ保護と顧客の信頼・主権",
+      "estimatedMinutes": 7,
+      "overview": "エンタープライズが安心してクラウドへ重要業務を移すには、安全なネットワーク接続・Web 境界防御・機密データの自動保護・監査証跡に加え、コンプライアンスやデータ所在地・デジタル主権を満たす透明性の高いガバナンスが不可欠です。",
+      "keyPoints": [
+        {
+          "heading": "ネットワーク分離とハイブリッド専用接続",
+          "body": "「Cloud VPC」はソフトウェア定義の論理的に隔離された仮想ネットワークを提供し、「ファイアウォール」ルールで不要な通信を遮断します。オンプレミスとの接続には、インターネット経由で暗号化する手軽な「Cloud VPN」と、低遅延・高帯域で安定した専用線接続を実現する「Cloud Interconnect」を用途や帯域要件に応じて使い分けます。"
+        },
+        {
+          "heading": "エッジ防御とゼロトラスト接続（Cloud Armor / IAP）",
+          "body": "公開 Web アプリや API を大規模な DDoS 攻撃や SQL インジェクション等の Web 脅威（WAF 領域）から守るのが「Cloud Armor」です。一方、従業員やパートナーが社内 Web アプリへリモート接続する際に、従来型 VPN を使わずユーザー ID と端末コンテキストで毎リクエスト認証・認可するのがゼロトラスト型の「Identity-Aware Proxy（IAP）」です。"
+        },
+        {
+          "heading": "データ・アクセス・証明書の保護と監査",
+          "body": "「IAM」は誰がどのリソースに何の操作を行えるかを最小権限で制御し、「Cloud Logging」はセキュリティやコンプライアンス検証に不可欠な監査ログを改ざん耐性を備えて記録します。さらに氏名やクレジットカード番号などの機密データを自動検出・マスキング／トークン化する「Sensitive Data Protection」、TLS/SSL 証明書の更新・管理を自動化する「Certificate Manager」を組み合わせて多層防御を構築します。"
+        },
+        {
+          "heading": "顧客の信頼・デジタル主権・コンプライアンス リソース マネージャー",
+          "body": "Google Cloud は政府等からのデータ開示要求件数を公開する「透明性レポート」、ISO 27001・SOC 2 等の独立した「第三者機関による監査」、データの保管・処理場所を制御する「データ所在地（Data Residency）」と現地法や運用統制要件に対応する「デジタル主権」ソリューションを通じて信頼を維持します。監査証跡や認証レポートは「コンプライアンス リソース マネージャー」からセルフサービスで入手できます。"
+        }
+      ],
+      "comparisonTable": {
+        "title": "Google Cloud の主要セキュリティ補助サービス早見表",
+        "headers": [
+          "サービス名",
+          "保護カテゴリ",
+          "代表的な用途・ビジネス価値"
+        ],
+        "rows": [
+          [
+            "Cloud VPC / ファイアウォール",
+            "ネットワーク分離・制御",
+            "論理的に隔離された仮想ネットワークと細かな通信許可・遮断"
+          ],
+          [
+            "Cloud Armor",
+            "エッジ防御（DDoS / WAF）",
+            "公開 Web サイトや API を DDoS・不正リクエストから保護"
+          ],
+          [
+            "Cloud VPN / Cloud Interconnect",
+            "ハイブリッド接続",
+            "暗号化トンネル（VPN）または高帯域専用線（Interconnect）で安全接続"
+          ],
+          [
+            "Identity-Aware Proxy（IAP）",
+            "ゼロトラスト アクセス",
+            "VPN 不要で ID・端末状況に基づき社内アプリへの接続を保護"
+          ],
+          [
+            "Sensitive Data Protection",
+            "データ検出・DLP",
+            "PII（個人情報）の自動スキャン・マスキング・匿名化で漏えい防止"
+          ],
+          [
+            "Certificate Manager",
+            "証明書ライフサイクル",
+            "TLS 証明書の発行・更新を自動化し期限切れ障害を防止"
+          ],
+          [
+            "Cloud Logging / IAM",
+            "監査・アクセス制御",
+            "最小権限の認可と操作ログ監査による内部統制・規制対応"
+          ]
+        ]
+      },
+      "examTips": [
+        "「DDoS 攻撃や悪意あるボット・Web 脆弱性攻撃を防ぎたい」なら Cloud Armor、「VPN を廃止して従業員に安全なアプリ単位のアクセスを提供したい」なら IAP が正解です。",
+        "「ログや学習データに含まれるクレジットカード番号・氏名などを自動で検出して伏せ字化（マスキング）したい」なら Sensitive Data Protection を選択します。",
+        "「ISO や SOC 2 の第三者監査レポートを規制当局へ提出する必要がある」ときたらコンプライアンス リソース マネージャー、「政府開示要請の透明性」なら透明性レポートです。",
+        "データ所在地（データを特定の国・リージョン内に保存する要件）とデジタル主権（データ・運用・ソフトウェアの統制権を保持する要件）の違いも押さえておきましょう。"
+      ],
+      "keyTerms": [
+        "Cloud VPC / Cloud VPN / Cloud Interconnect",
+        "Cloud Armor",
+        "Identity-Aware Proxy（IAP）",
+        "Sensitive Data Protection",
+        "Certificate Manager",
+        "透明性レポート／第三者機関による監査",
+        "デジタル主権／データ所在地",
+        "コンプライアンス リソース マネージャー"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "S5_FC01",
+      "sectionId": "S5",
+      "category": "5.1 基礎原則",
+      "front": "責任共有モデル",
+      "subtitle": "Shared Responsibility Model",
+      "back": "クラウドの安全をプロバイダーと顧客が分担する考え方です。Google は物理施設や基盤ハードウェア等を守り、顧客はデータ分類・IAM 権限・アプリ設定（IaaS では OS パッチ等も）に責任を持ちます。最終的なデータ保護と規制遵守の責任は常に顧客に残ります。",
+      "examHint": "SaaS でも「自社のデータ・誰に権限を与えるか」は顧客の責任。"
+    },
+    {
+      "id": "S5_FC02",
+      "sectionId": "S5",
+      "category": "5.1 基礎原則",
+      "front": "ゼロトラスト アーキテクチャ",
+      "subtitle": "Zero-Trust Architecture",
+      "back": "「社内ネットワークだから安全」と暗黙に信頼せず、ユーザー・端末・アプリ・リクエストごとに毎回厳格に認証・認可・暗号化・検証を行うセキュリティ設計です。テレワークやクラウド時代に不可欠な原則です。",
+      "examHint": "「境界防御の限界」「常に検証」がキーワード。Google Cloud では IAP 等で体現。"
+    },
+    {
+      "id": "S5_FC03",
+      "sectionId": "S5",
+      "category": "5.1 基礎原則",
+      "front": "最小権限の原則",
+      "subtitle": "Principle of Least Privilege",
+      "back": "ユーザーやサービス アカウントには、業務を遂行するのに必要な最小限の権限だけを付与する原則です。万一アカウントが侵害されたり操作ミスが発生したりしても、被害範囲を最小限に封じ込めることができます。",
+      "examHint": "全権（Owner）を一律付与するのではなく、IAM の細かいロールで制御するのが正解。"
+    },
+    {
+      "id": "S5_FC04",
+      "sectionId": "S5",
+      "category": "5.1 暗号化",
+      "front": "Confidential Computing",
+      "subtitle": "使用中データ（Encryption in use）の保護",
+      "back": "保存時・転送中の暗号化に加え、メモリ上で処理・演算中のデータまでハードウェア ベースの信頼実行環境で暗号化して保護する技術です。厳格な規制産業の機密解析ワークロードでもデータを露出させません。",
+      "examHint": "「処理中（使用中）のデータ保護」と問われたら Confidential Computing。"
+    },
+    {
+      "id": "S5_FC05",
+      "sectionId": "S5",
+      "category": "5.1 SecOps 用語",
+      "front": "セキュリティ ポスチャー",
+      "subtitle": "Security Posture",
+      "back": "組織のクラウド資産やシステム全体が、サイバー攻撃や設定ミスに対してどれだけ堅牢に守られているかを示す総合的な防御状態・健全性のことです。継続的な監視と修復によって向上させます。",
+      "examHint": "ポスチャーの可視化と設定ミス改善の代表製品は Security Command Center。"
+    },
+    {
+      "id": "S5_FC06",
+      "sectionId": "S5",
+      "category": "5.2 クラウド防御",
+      "front": "Security Command Center（SCC）",
+      "subtitle": "リスク・設定ミスの事前発見と修復",
+      "back": "Google Cloud 環境全体のリスク、設定ミス（意図しない公開設定等）、脆弱性を先回りで検出・優先順位付けし、修復を支援する統合プラットフォームです。AI 資産全体を守る AI Protection も統合されています。",
+      "examHint": "「事前の設定ミス検出・脆弱性管理・コンプライアンス状況把握」＝SCC。"
+    },
+    {
+      "id": "S5_FC07",
+      "sectionId": "S5",
+      "category": "5.2 SecOps",
+      "front": "Google Security Operations",
+      "subtitle": "統合 SecOps プラットフォーム",
+      "back": "大量のセキュリティ テレメトリやログを一元的に取り込み、高速な脅威検出・調査・自動対応を実現するプラットフォームです。Gemini 機能と連携することで、要約やトリアージ、自然言語調査を AI が支援します。",
+      "examHint": "ツール乱立の解消・脅威ハンティング・迅速なインシデント対応＝Google SecOps。"
+    },
+    {
+      "id": "S5_FC08",
+      "sectionId": "S5",
+      "category": "5.2 脅威インテリジェンス",
+      "front": "Google Threat Intelligence",
+      "subtitle": "Google＋Mandiant＋VirusTotal",
+      "back": "Google のグローバルな攻撃可視性、Mandiant の最前線インシデント対応知見、VirusTotal のクラウドソーシング検出を融合させた統合脅威インテリジェンスです。未知の脅威や国家規模の攻撃動向に先手で備えられます。",
+      "examHint": "「Mandiant と VirusTotal」の組み合わせが出たら即座に選択。"
+    },
+    {
+      "id": "S5_FC09",
+      "sectionId": "S5",
+      "category": "5.2 AI セキュリティ",
+      "front": "Model Armor / AI Protection",
+      "subtitle": "AI スタックおよび LLM アプリ保護",
+      "back": "AI Protection はインフラからモデル・エージェントまでの AI スタック全層のリスクを把握・防御します。Model Armor は LLM への入力プロンプトと生成応答を検査し、プロンプトインジェクションや機密漏えい・有害出力を防ぎます。",
+      "examHint": "LLM への攻撃対策（プロンプト検査・ガードレール）＝Model Armor。"
+    },
+    {
+      "id": "S5_FC10",
+      "sectionId": "S5",
+      "category": "5.3 境界防御",
+      "front": "Cloud Armor",
+      "subtitle": "DDoS 対策・Web アプリケーション ファイアウォール",
+      "back": "Google のグローバル エッジ ネットワークを活用して、大規模 DDoS 攻撃や SQL インジェクション／XSS などの Web 攻撃、不正ボットからアプリケーションや API を保護するサービスです。",
+      "examHint": "「DDoS 防御」「WAF」「悪意ある IP のエッジ遮断」なら Cloud Armor。"
+    },
+    {
+      "id": "S5_FC11",
+      "sectionId": "S5",
+      "category": "5.3 ゼロトラスト",
+      "front": "Identity-Aware Proxy（IAP）",
+      "subtitle": "VPN レスのアプリ単位アクセス制御",
+      "back": "ユーザー ID とデバイス状態などのコンテキストを確認し、社内 Web アプリや VM へ従来型 VPN なしで安全に接続させるゼロトラスト型プロキシです。リモートワークの安全性と利便性を両立します。",
+      "examHint": "「VPN なしで従業員を社内アプリへ安全にアクセスさせたい」なら IAP。"
+    },
+    {
+      "id": "S5_FC12",
+      "sectionId": "S5",
+      "category": "5.3 データ保護",
+      "front": "Sensitive Data Protection",
+      "subtitle": "機密情報の自動検出・マスキング",
+      "back": "クラウド内のストレージやデータベース、データストリームに含まれる個人情報（氏名・マイナンバー・カード番号等）を自動検出し、分類・マスキング・匿名化して情報漏えいやコンプライアンス違反を防ぐサービスです。",
+      "examHint": "「PII の発見と自動伏せ字化／DLP 対策」は Sensitive Data Protection。"
+    },
+    {
+      "id": "S5_FC13",
+      "sectionId": "S5",
+      "category": "5.1 基礎原則",
+      "front": "CIA の三要素",
+      "subtitle": "Confidentiality / Integrity / Availability",
+      "back": "情報セキュリティの3本柱です。機密性（C）は無権限者への漏えい防止、完全性（I）はデータの不正改ざん・破損防止、可用性（A）は障害や攻撃時でも必要な時に利用できる状態の維持を指します。",
+      "examHint": "漏えい＝機密性、書き換え・改ざん＝完全性、DDoS 停止＝可用性。"
+    },
+    {
+      "id": "S5_FC14",
+      "sectionId": "S5",
+      "category": "5.1 アクセス制御",
+      "front": "認証・認可・監査",
+      "subtitle": "AuthN / AuthZ / Auditing",
+      "back": "認証（Authentication）は「誰であるか」の本人確認（パスワード＋MFA/2SV）、認可（Authorization）は「何を許可するか」の権限制御（IAM ロール）、監査（Auditing）は「誰がいつ何をしたか」のログ記録と追跡検証です。",
+      "examHint": "フィッシング被害軽減には MFA/2SV（認証強化）、操作範囲制御は IAM（認可）、証跡確認は監査ログ。"
+    },
+    {
+      "id": "S5_FC15",
+      "sectionId": "S5",
+      "category": "5.3 ネットワーク保護",
+      "front": "Cloud VPC・Cloud VPN・Cloud Interconnect",
+      "subtitle": "仮想ネット隔離とハイブリッド接続の選び分け",
+      "back": "Cloud VPC は論理的に隔離された仮想ネットワークです。オンプレミス接続では、インターネット経由で手軽に暗号化トンネルを作るのが Cloud VPN、パブリック ネットを介さず高帯域・低遅延の専用線で結ぶのが Cloud Interconnect です。",
+      "examHint": "手軽・小中容量＝Cloud VPN、安定・大容量・専用線＝Cloud Interconnect。"
+    },
+    {
+      "id": "S5_FC16",
+      "sectionId": "S5",
+      "category": "5.3 信頼と主権",
+      "front": "データ所在地・デジタル主権・透明性レポート",
+      "subtitle": "Data Residency / Digital Sovereignty / Transparency",
+      "back": "データ所在地はデータを保存・処理する地理的地域の制御です。デジタル主権は顧客がデータ・運用・ソフトウェアの統制権を保持して現地法を満たす要件です。透明性レポートは政府開示要求件数等を開示し、監査証跡はコンプライアンス リソース マネージャーから入手できます。",
+      "examHint": "場所制限＝データ所在地、統制権・法遵守＝デジタル主権、政府要請統計＝透明性レポート、ISO/SOC 証跡＝コンプライアンス リソース マネージャー。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "S5_Q01",
+      "sectionId": "S5",
+      "topicTag": "5.1 責任共有モデル",
+      "difficulty": "BASIC",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "小売企業が Compute Engine（IaaS）上で顧客データベースを運用しています。責任共有モデルに基づき、Google ではなく顧客企業が引き続き責任を負う領域はどれですか？",
+      "options": [
+        "ゲスト OS のセキュリティ パッチ適用、顧客データの分類、および IAM による最小権限の設定",
+        "データセンター建屋の入退室警備と生体認証ゲート管理",
+        "物理サーバーの電源設備および冷却システムの保守",
+        "ハイパーバイザーと基盤物理ネットワーク機器のファームウェア保護"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanation": "IaaS（Compute Engine）では物理施設やハードウェア・仮想化基盤は Google の責任ですが、その上に載せるゲスト OS のパッチ適用、ファイアウォール／設定、顧客データの分類、IAM のアクセス権限管理は顧客の責任です。",
+      "optionExplanations": [
+        "正解：IaaS において OS 以降のレイヤー、データ管理、IAM 権限設計は顧客企業が責任を持ちます。",
+        "不正解：データセンターの物理セキュリティは Google の管理範囲です。",
+        "不正解：物理電源や冷却インフラの運用保守は Google が担います。",
+        "不正解：基盤物理ネットワークや仮想化層のファームウェア保護は Google の責任です。"
+      ],
+      "relatedLessonId": "S5_L1"
+    },
+    {
+      "id": "S5_Q02",
+      "sectionId": "S5",
+      "topicTag": "5.1 サイバー脅威",
+      "difficulty": "BASIC",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "ある企業の請求ダッシュボードを確認したところ、週末の間に開発用 VM の CPU 使用率が 100% に張り付き、クラウド利用料金が通常月の 10 倍以上に跳ね上がっていました。調査の結果、誤ってインターネット公開していた管理ポートから攻撃者が侵入し、計算資源を不正利用していたことが判明しました。この攻撃の分類はどれですか？",
+      "options": [
+        "DDoS 攻撃（サービス妨害攻撃）",
+        "クリプトマイニング（不正な暗号資産採掘）",
+        "フィッシング攻撃",
+        "物理的損傷"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanation": "設定ミスなどで侵害したクラウドの計算リソースを不正に占有し、暗号資産を採掘して高額請求や性能低下を引き起こす手口は「クリプトマイニング」です。",
+      "optionExplanations": [
+        "不正解：DDoS は大量トラフィックを送り付けてサービスを停止させる攻撃であり、CPU 占有による長期的な採掘利用とは異なります。",
+        "正解：侵入先 VM の計算資源を消費し高額なクラウド費用を発生させる典型的なクリプトマイニング被害です。",
+        "不正解：フィッシングは偽サイト等でメールや認証情報を騙し取る手口です。",
+        "不正解：物理的損傷は災害や機器故障などを指し、ポート公開からの不正侵入ではありません。"
+      ],
+      "relatedLessonId": "S5_L1"
+    },
+    {
+      "id": "S5_Q03",
+      "sectionId": "S5",
+      "topicTag": "5.1 CIA の三要素",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "金融企業が会計システムの振込金額レコードについて、外部や内部不正による「意図しない書き換えや改ざんが行われていないこと」を保証したいと考えています。CIA の三要素のうち、この要件が直接対応する要素はどれですか？",
+      "options": [
+        "可用性（Availability）",
+        "機密性（Confidentiality）",
+        "完全性（Integrity）",
+        "弾力性（Elasticity）"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanation": "CIA の三要素において、「完全性（Integrity）」はデータが正確かつ改ざんされていないことを保証する性質です。機密性は無権限者による閲覧防止、可用性は必要な時にアクセスできることを指します。",
+      "optionExplanations": [
+        "不正解：可用性は障害や高負荷時でもシステムを継続利用できる性質です。",
+        "不正解：機密性は許可されたユーザー以外に情報を漏えいさせない性質です。",
+        "正解：データの正確性を保ち不正な変更・改ざんを防ぐ要件は完全性に対応します。",
+        "不正解：弾力性は負荷に応じてリソースを伸縮させるクラウド特性であり、CIA の三要素ではありません。"
+      ],
+      "relatedLessonId": "S5_L1"
+    },
+    {
+      "id": "S5_Q04",
+      "sectionId": "S5",
+      "topicTag": "5.1 暗号化の3状態",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "医療研究機関が、複数の病院から集めた極めて機密性の高いゲノム データをクラウド上で解析します。保存時（at rest）と転送中（in transit）の暗号化に加え、メモリ上で「演算処理中のデータ（in use）」までも暗号化して保護したい場合に採用すべき機能はどれですか？",
+      "options": [
+        "Cloud CDN",
+        "Certificate Manager",
+        "Cloud Load Balancing",
+        "Confidential Computing"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "explanation": "Google Cloud は保存時・転送中の暗号化を標準提供しています。さらにメモリ上で処理している最中（使用中）のデータまでハードウェア支援により保護するのが「Confidential Computing」です。",
+      "optionExplanations": [
+        "不正解：Cloud CDN はコンテンツ配信を高速化するキャッシュ サービスであり、メモリ上の暗号化機能ではありません。",
+        "不正解：Certificate Manager は通信暗号化（転送中）に用いる TLS 証明書を管理します。",
+        "不正解：Cloud Load Balancing はトラフィック分散を行うサービスです。",
+        "正解：Confidential Computing は使用中（メモリ上）のデータを暗号化して保護するため、機密解析に最適です。"
+      ],
+      "relatedLessonId": "S5_L1"
+    },
+    {
+      "id": "S5_Q05",
+      "sectionId": "S5",
+      "topicTag": "5.1 認証・認可・監査",
+      "difficulty": "BASIC",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "ある企業では、従業員が社外から管理画面へログインする際に多要素認証（MFA / 2SV）を必須とし、ログイン後は IAM ロールによって閲覧のみを許可、さらに全操作をログに記録しています。このうち「IAM ロールで操作範囲を制限する」仕組みが該当する概念はどれですか？",
+      "options": [
+        "認可（Authorization）",
+        "認証（Authentication）",
+        "監査（Auditing）",
+        "可用性（Availability）"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanation": "「認証」は本人確認（MFA / 2SV など）、「認可」は認証済みユーザーに何の操作を許すかの制御（IAM ロール）、「監査」は実行履歴の記録と検証（監査ログ）を意味します。",
+      "optionExplanations": [
+        "正解：IAM ロールで許可された操作範囲を定義する仕組みは認可（Authorization）です。",
+        "不正解：認証はログイン時の本人確認（パスワードや MFA / 2SV）に当たります。",
+        "不正解：監査は操作ログを記録・追跡して後から検証する仕組みです。",
+        "不正解：可用性はシステムが停止せず利用できる度合いであり、アクセス制御の 3 要素ではありません。"
+      ],
+      "relatedLessonId": "S5_L1"
+    },
+    {
+      "id": "S5_Q06",
+      "sectionId": "S5",
+      "topicTag": "5.1 ゼロトラストと最小権限",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "リモートワークが定着した保険会社が、従来の「社内 LAN なら信頼する」方式を廃止し、すべてのアクセス要求に対してユーザー・端末・コンテキストを都度検証し、必要な業務操作だけの権限しか与えない方針へ移行します。この設計アプローチを表す組み合わせとして最も適切なのはどれですか？",
+      "options": [
+        "境界信頼モデルと全ユーザーへの管理者（Owner）権限の一律付与",
+        "ゼロトラスト アーキテクチャと最小権限の原則",
+        "セキュア バイ デフォルトの無効化と匿名アクセスの開放",
+        "ファイアウォールの全面開放と監査ログの停止"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanation": "ネットワークの場所を問わず毎回検証する「ゼロトラスト アーキテクチャ」と、業務に必要な最低限の権限しか与えない「最小権限の原則」を組み合わせることで、侵害リスクと被害拡大を徹底的に抑えられます。",
+      "optionExplanations": [
+        "不正解：社内 LAN の無条件信頼や管理者権限のばらまきは、侵入時の被害を最大化する危険な設計です。",
+        "正解：ゼロトラストと最小権限の原則は、クラウド時代におけるアクセス制御の王道ベストプラクティスです。",
+        "不正解：デフォルトの保護を無効化して匿名公開すると重大な情報漏えいに直結します。",
+        "不正解：通信の全開放や監査ログ停止は基本原則とコンプライアンス要件の両方に違反します。"
+      ],
+      "relatedLessonId": "S5_L1"
+    },
+    {
+      "id": "S5_Q07",
+      "sectionId": "S5",
+      "topicTag": "5.2 Security Command Center",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "急成長する SaaS 企業が多数の Google Cloud プロジェクトを運用していますが、「誤って外部公開設定にした Cloud Storage バケット」や「既知の脆弱性」「設定ミス」を攻撃される前に全社横断で発見・優先順位付けし、効率的に修復したいと考えています。最も適した製品はどれですか？",
+      "options": [
+        "Cloud CDN",
+        "Cloud Billing レポート",
+        "Security Command Center（SCC）",
+        "BigQuery Omni"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanation": "Security Command Center（SCC）は Google Cloud ネイティブのリスク管理プラットフォームであり、環境全体の設定ミス・脆弱性・危険な攻撃経路をプロアクティブに検出・優先順位付けして迅速な修復を支援します。",
+      "optionExplanations": [
+        "不正解：Cloud CDN は配信高速化サービスで、脆弱性や設定ミスの検出機能ではありません。",
+        "不正解：Cloud Billing レポートは利用コストの分析ツールであり、セキュリティ ポスチャー監視は行いません。",
+        "正解：SCC は全プロジェクトを横断して設定ミスやリスクを事前発見し、優先度付きで修復を促します。",
+        "不正解：BigQuery Omni は他社クラウド上のデータを直接分析するデータウェアハウス機能です。"
+      ],
+      "relatedLessonId": "S5_L2"
+    },
+    {
+      "id": "S5_Q08",
+      "sectionId": "S5",
+      "topicTag": "5.2 Google Threat Intelligence",
+      "difficulty": "EXAM",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "グローバル製造業の CISO が、新たな標的型攻撃やサプライチェーン攻撃の兆候をいち早く把握したいと考えています。「Google のグローバルな攻撃可視性」「Mandiant の最前線インシデント対応知見」「VirusTotal のクラウドソーシング検出データ」の 3 つを統合した脅威情報を提供するソリューションはどれですか？",
+      "options": [
+        "Certificate Manager",
+        "Sensitive Data Protection",
+        "Identity-Aware Proxy（IAP）",
+        "Google Threat Intelligence"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "explanation": "Google Threat Intelligence は、Google 自身の広範な脅威可視性、Mandiant の実践的なインシデント対応経験、そして VirusTotal のコミュニティ由来のマルウェア検出データを統合した比類のない脅威インテリジェンス サービスです。",
+      "optionExplanations": [
+        "不正解：Certificate Manager は TLS/SSL 証明書の発行・更新を管理するサービスです。",
+        "不正解：Sensitive Data Protection は個人情報などの機密データを検出・マスキングするサービスです。",
+        "不正解：IAP はアプリケーションへのゼロトラスト型アクセス制御を提供するプロキシです。",
+        "正解：Google＋Mandiant＋VirusTotal を融合させた統合脅威インテリジェンスが Google Threat Intelligence です。"
+      ],
+      "relatedLessonId": "S5_L2"
+    },
+    {
+      "id": "S5_Q09",
+      "sectionId": "S5",
+      "topicTag": "5.2 Google Security Operations",
+      "difficulty": "EXAM",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "ある企業の SOC（セキュリティ運用センター）では、多数の監視ツールから大量のアラートが届くためアナリストが疲弊しており、脅威の初期調査や復旧に時間がかかっています。膨大なテレメトリを一元的に統合し、AI によるケース要約・初期トリアージ・自然言語調査で対応を劇的に高速化できる組み合わせはどれですか？",
+      "options": [
+        "Google Security Operations と Gemini in Google Security Operations",
+        "Cloud Storage と Nearline ストレージ クラス",
+        "Compute Engine の Spot VM と Cloud SQL",
+        "Looker と Cloud Profiler"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanation": "Google Security Operations は分断されたテレメトリを統合して検出・調査・自動対応を高速化する統合 SecOps プラットフォームです。Gemini in Google Security Operations を組み合わせることで、アラート要約・初期トリアージ・自然言語クエリが可能になり、SOC の負荷を大幅に軽減します。",
+      "optionExplanations": [
+        "正解：統合 SecOps 基盤と生成 AI 支援により、アラート疲れの解消とインシデント対応時間の大幅短縮を両立できます。",
+        "不正解：Cloud Storage はデータ保存基盤であり、脅威の相関分析や AI トリアージ機能は備えません。",
+        "不正解：Spot VM と Cloud SQL はコンピュート／DB 製品であり、SOC の運用統合ツールではありません。",
+        "不正解：Looker は BI、Cloud Profiler はコード性能解析ツールであり、セキュリティ運用プラットフォームではありません。"
+      ],
+      "relatedLessonId": "S5_L2"
+    },
+    {
+      "id": "S5_Q10",
+      "sectionId": "S5",
+      "topicTag": "5.2 Model Armor",
+      "difficulty": "EXAM",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "通信会社が、顧客向けの生成 AI（LLM）チャットボットを公開しました。悪意あるユーザーによる「プロンプトインジェクション」で内部ルールが無効化されたり、モデル応答に顧客の機密情報や不適切な表現が混入したりすることをリアルタイムで検査・遮断したいと考えています。最も適したサービスはどれですか？",
+      "options": [
+        "Cloud Interconnect",
+        "Model Armor",
+        "Dynamic Workload Scheduler",
+        "Error Reporting"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanation": "Model Armor は LLM アプリケーションの入力プロンプトと出力レスポンスをリアルタイムで検査し、プロンプトインジェクション・機密情報漏えい・有害コンテンツといった AI 特有のリスクを軽減するガードレール サービスです。",
+      "optionExplanations": [
+        "不正解：Cloud Interconnect はオンプレミスと Google Cloud を結ぶ専用線ネットワーク接続です。",
+        "正解：LLM への入出力を直接スキャンして攻撃や情報漏えいを抑止できるのが Model Armor です。",
+        "不正解：Dynamic Workload Scheduler は GPU/TPU 等の計算ジョブを効率的にスケジューリングする機能です。",
+        "不正解：Error Reporting はアプリケーションのクラッシュや例外を集計・通知する運用ツールです。"
+      ],
+      "relatedLessonId": "S5_L2"
+    },
+    {
+      "id": "S5_Q11",
+      "sectionId": "S5",
+      "topicTag": "5.2 AI スタック保護と基盤設計",
+      "difficulty": "EXAM",
+      "isMultiSelect": true,
+      "selectCount": 2,
+      "questionText": "金融機関が全社で生成 AI と自律型 AI エージェントを本番導入します。経営層は「モデルだけでなく基盤からエージェントまで包括的に守り、安心して AI 投資を拡大したい」と考えています。Google Cloud の強みとアプローチとして適切なものはどれですか？（2つ選択）",
+      "options": [
+        "AI 保護をモデル単体に限定せず、インフラ・データ・モデル・プラットフォーム・エージェントの全層でリスク管理を行う（AI Protection 等）。",
+        "AI のセキュリティ責任はモデル提供元のみが負うため、企業はアクセス制御や監査を行う必要がない。",
+        "独自データセンターや専用設計サーバー・カスタム セキュリティ ハードウェアによるセキュア バイ デザインな基盤上で AI を稼働させる。",
+        "学習データやプロンプトに対する機密チェックは処理遅延を避けるためすべて無効化する。",
+        "社内 AI 資産を可視化すると管理が煩雑になるため、各部門が個別に未承認モデルを導入するシャドー AI を推奨する。"
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "explanation": "エンタープライズ AI を安全に運用するには、インフラ〜エージェントの全層をカバーする AI Protection のような包括的保護と、物理から専用セキュリティ ハードウェアまで組み込まれたセキュア バイ デザインなプラットフォーム基盤が両輪となります。",
+      "optionExplanations": [
+        "正解：AI スタック全層（インフラ・データ・モデル・プラットフォーム・エージェント）の可視化と統制が不可欠です。",
+        "不正解：AI 導入時も責任共有モデルが適用され、データ・IAM・監査の責任は顧客側に残ります。",
+        "正解：Google 独自設計の物理・ハードウェア・ネットワーク基盤が深い多層防御と信頼性の土台となります。",
+        "不正解：機密チェック無効化は情報漏えいやコンプライアンス違反のリスクを極めて高めます。",
+        "不正解：シャドー AI は把握できないリスクや漏えい経路を生むため、AI 資産の可視化と統制が必須です。"
+      ],
+      "relatedLessonId": "S5_L2"
+    },
+    {
+      "id": "S5_Q12",
+      "sectionId": "S5",
+      "topicTag": "5.3 Cloud Armor",
+      "difficulty": "BASIC",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "大手チケット販売サイトが人気公演の発売開始直後に大規模な DDoS 攻撃を受け、同時に SQL インジェクションを試みる不正アクセスも急増しました。Google のエッジ ネットワーク上でこれらの攻撃を遮断し、正規ユーザーの購入を守れるサービスはどれですか？",
+      "options": [
+        "Cloud Logging",
+        "Certificate Manager",
+        "Cloud Armor",
+        "Compliance Resource Manager"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanation": "Cloud Armor は Google のグローバル エッジ ネットワークを活用した DDoS 防御および WAF（Web アプリケーション ファイアウォール）サービスであり、大量攻撃や不正 SQLi/XSS リクエストをバックエンド到達前に遮断します。",
+      "optionExplanations": [
+        "不正解：Cloud Logging はログ収集・分析サービスであり、攻撃トラフィックを直接防御しません。",
+        "不正解：Certificate Manager は TLS 証明書の管理サービスで、DDoS/WAF 防御は担いません。",
+        "正解：エッジでの DDoS 防御と WAF ルールによる Web 攻撃遮断は Cloud Armor の中核価値です。",
+        "不正解：Compliance Resource Manager は監査レポート等の取得ポータルであり、通信防御サービスではありません。"
+      ],
+      "relatedLessonId": "S5_L3"
+    },
+    {
+      "id": "S5_Q13",
+      "sectionId": "S5",
+      "topicTag": "5.3 Sensitive Data Protection",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "コールセンターの通話文字起こしデータに、顧客のクレジットカード番号や住所などの個人識別情報（PII）が混入したまま分析基盤や AI 学習パイプラインへ流れ込んでいる恐れがあります。これらの機密情報を自動検出し、マスキングや匿名化を行って保護できるサービスはどれですか？",
+      "options": [
+        "Cloud Armor",
+        "Cloud VPN",
+        "Cloud Trace",
+        "Sensitive Data Protection"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "explanation": "Sensitive Data Protection（旧 Cloud DLP）は、構造化・非構造化データに含まれる PII や機密情報を高精度で自動発見・分類し、マスキング・トークン化・匿名化を施して漏えいと規制違反を未然に防ぎます。",
+      "optionExplanations": [
+        "不正解：Cloud Armor は外部からの DDoS・Web 攻撃を防御する境界サービスです。",
+        "不正解：Cloud VPN はオンプレミスと Google Cloud を暗号化トンネルでつなぐネットワーク サービスです。",
+        "不正解：Cloud Trace はマイクロサービス間の処理遅延を可視化するオブザーバビリティ ツールです。",
+        "正解：機密情報・PII の自動スキャンとマスキング／匿名化には Sensitive Data Protection が最適です。"
+      ],
+      "relatedLessonId": "S5_L3"
+    },
+    {
+      "id": "S5_Q14",
+      "sectionId": "S5",
+      "topicTag": "5.3 IAP と専用接続",
+      "difficulty": "EXAM",
+      "isMultiSelect": true,
+      "selectCount": 2,
+      "questionText": "全国に支社を持つ企業が、次の 2 つの要件を満たすセキュアなネットワーク・アクセス設計を求めています。適切な Google Cloud サービスの組み合わせはどれですか？（2つ選択）\n・要件A：外出先の従業員が、従来型 VPN を使わずに ID と端末検証のみで社内 Web アプリへ安全にアクセスしたい。\n・要件B：本社データセンターと Google Cloud を、パブリック インターネットを介さず安定した高帯域の専用線で結びたい。",
+      "options": [
+        "Cloud Logging を社内 Web アプリの認証プロキシとして利用する。",
+        "要件A に Identity-Aware Proxy（IAP）を採用し、ゼロトラスト型の VPN レス アクセスを実現する。",
+        "要件B としてすべての機密業務データをパブリック IP で直接公開する。",
+        "要件B に Cloud Interconnect を採用し、低遅延・高帯域のプライベート専用線接続を構築する。",
+        "Certificate Manager でオンプレミス物理回線を敷設する。"
+      ],
+      "correctIndices": [
+        1,
+        3
+      ],
+      "explanation": "IAP は ID とコンテキストに基づくゼロトラスト アクセスで VPN の運用負荷やリスクを解消し、Cloud Interconnect は安定した高帯域プライベート接続を本社と Google Cloud 間に提供します（より小規模・手軽な暗号化接続なら Cloud VPN を選びます）。",
+      "optionExplanations": [
+        "不正解：Cloud Logging はログ記録・監査サービスであり、通信プロキシや認証は担いません。",
+        "正解：IAP は VPN 不要でアプリ単位の認証・認可を徹底するゼロトラスト接続ソリューションです。",
+        "不正解：機密データをパブリック IP で直接公開するのは重大なセキュリティ違反です。",
+        "正解：インターネットを経由せず安定した高帯域接続を実現するのが Cloud Interconnect です。",
+        "不正解：Certificate Manager は TLS 証明書のライフサイクル管理ツールであり、専用回線サービスではありません。"
+      ],
+      "relatedLessonId": "S5_L3"
+    },
+    {
+      "id": "S5_Q15",
+      "sectionId": "S5",
+      "topicTag": "5.3 信頼・主権・コンプライアンス",
+      "difficulty": "STANDARD",
+      "isMultiSelect": true,
+      "selectCount": 2,
+      "questionText": "欧州や日本に顧客を持つ企業グループが、自社の法務・監査部門に対して「Google Cloud を利用しても国際規制や現地法を満たせる根拠」を提示する必要があります。Google Cloud が顧客の信頼を獲得・維持するために提供する仕組みとして適切なものはどれですか？（2つ選択）",
+      "options": [
+        "第三者機関による監査は実施せず、Google 社員の口頭保証のみを提供する。",
+        "データ所在地を顧客に非公開とし、Google が予告なく全世界で自由に複製する。",
+        "コンプライアンス リソース マネージャーを通じ、ISO・SOC 等の第三者監査レポートや認証証明を容易に入手できるようにする。",
+        "政府等からの顧客データ開示要請の件数や方針は完全に秘密にして公表しない。",
+        "データ所在地制御やデジタル主権ソリューションを提供し、顧客がデータの保管地域と統制要件を満たせるようにする。"
+      ],
+      "correctIndices": [
+        2,
+        4
+      ],
+      "explanation": "Google Cloud は独立した第三者監査レポートをコンプライアンス リソース マネージャーから提供するとともに、政府要請を開示する「透明性レポート」、そして保管地域と法規制要件を守る「データ所在地」「デジタル主権」によって顧客の信頼を維持しています。",
+      "optionExplanations": [
+        "不正解：Google Cloud は ISO 27001・SOC 2 など多数の独立第三者機関による監査を継続的に受審しています。",
+        "不正解：データ保管場所を選定・制限できる透明性と制御性を提供しています。",
+        "正解：コンプライアンス リソース マネージャーにより、監査対応に必要な第三者証明書・レポートへ迅速にアクセスできます。",
+        "不正解：実際には透明性レポートを公開し、政府機関からの開示要求等の統計や方針を明らかにしています。",
+        "正解：データ所在地とデジタル主権への対応が、規制産業やグローバル企業の信頼獲得の鍵になります。"
+      ],
+      "relatedLessonId": "S5_L3"
+    },
+    {
+      "id": "S5_Q16",
+      "sectionId": "S5",
+      "topicTag": "5.1 フィッシングと認証強化",
+      "difficulty": "BASIC",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "企業の経理担当者に「緊急：社内ポータルのパスワード期限が切れます」という偽メールが届き、酷似した Web サイトへ認証情報を入力してしまいました。このサイバー脅威の名称と、仮にパスワードが漏れても不正ログイン被害を大幅に防げる対策の組み合わせはどれですか？",
+      "options": [
+        "DDoS 攻撃 ／ ファイアウォールの全面開放",
+        "クリプトマイニング ／ 予算アラートの無効化",
+        "フィッシング攻撃 ／ 多要素認証（MFA / 2SV）の導入",
+        "物理的損傷 ／ データセンターの冷却装置増設"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanation": "偽のメールやサイトで正規ユーザーの ID・パスワードを騙し取る攻撃は「フィッシング」です。パスワードに加えて所持物や生体情報などの別要素を要求する多要素認証（MFA / 2SV）を有効化しておけば、パスワード流出単体での乗っ取りリスクを劇的に低減できます。",
+      "optionExplanations": [
+        "不正解：DDoS は大量通信でサービスを停止させる攻撃であり、認証情報窃取ではありません。",
+        "不正解：クリプトマイニングは計算資源を不正消費して暗号資産を採掘する行為です。",
+        "正解：偽メールで認証情報を奪うフィッシングには、本人確認を強化する MFA / 2SV が極めて有効です。",
+        "不正解：物理的損傷は災害や機器破壊などの物理インシデントです。"
+      ],
+      "relatedLessonId": "S5_L1"
+    },
+    {
+      "id": "S5_Q17",
+      "sectionId": "S5",
+      "topicTag": "5.1 ランサムウェアとサイバー レジリエンス",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "中堅病院の社内システムがマルウェアに感染し、患者データや業務ファイルが勝手に暗号化されたうえ「復号キーと引き換えに暗号資産を支払え」という脅迫画面が表示されました。この攻撃への備えとしてサイバー レジリエンスを最も効果的に高める施策はどれですか？",
+      "options": [
+        "身代金を即座に支払うための予算だけを確保し、バックアップや権限制限は整備しない。",
+        "本番環境から分離・保護された定期バックアップと復旧訓練を整備しつつ、最小権限と多層防御で感染拡大を封じ込める。",
+        "攻撃者が侵入しやすいよう、全職員アカウントに管理者権限を付与して対応を速める。",
+        "監査ログやセキュリティ監視ツールを停止し、暗号化処理の負荷を減らす。"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanation": "データを暗号化して身代金を要求する攻撃は「ランサムウェア」です。最小権限や多層防御で感染・横展開を防ぎつつ、分離された不変バックアップと定期的な復旧テストを整えることで、脅迫に屈せず事業を迅速に復元できる「サイバー レジリエンス」が確保されます。",
+      "optionExplanations": [
+        "不正解：身代金を支払っても復元される保証はなく、さらなる標的化リスクも高まります。",
+        "正解：予防（最小権限・多層防御）と回復（分離バックアップ・復旧訓練）の両輪がランサムウェア対策の王道です。",
+        "不正解：管理者権限のばらまきはランサムウェアが全資産を一瞬で暗号化する最大要因です。",
+        "不正解：ログや監視の停止は侵害検知と初動対応を著しく遅らせます。"
+      ],
+      "relatedLessonId": "S5_L1"
+    },
+    {
+      "id": "S5_Q18",
+      "sectionId": "S5",
+      "topicTag": "5.1 責任共有モデル（PaaS / SaaS）",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "ある企業が社内の独自基盤を廃止し、PaaS（Cloud Run）および法人向け SaaS を全面採用しました。経営陣が「これでセキュリティ責任はすべて Google や SaaS ベンダーへ移った」と認識していますが、責任共有モデルに基づき最も正確な説明はどれですか？",
+      "options": [
+        "SaaS を利用すれば、従業員へのアクセス権限付与や退職者アカウント削除もすべてベンダー側が自動決定する。",
+        "PaaS を利用した場合、ゲスト OS パッチだけでなく自社コードの脆弱性管理も 100% Google の責任になる。",
+        "物理サーバーと基盤の責任は顧客側に残り、データの暗号化とアクセス権のみ Google の責任となる。",
+        "OS や物理基盤の運用責任はプロバイダー側へ移るが、データの分類・IAM 権限・アクセス方針・最終的なコンプライアンス責任は常に顧客側に残る。"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "explanation": "IaaS → PaaS → SaaS と抽象度が上がるほどインフラ・OS・ランタイムの運用責任はプロバイダーへ移譲されますが、「自社データの分類・保護」「誰にアクセスを許すか（ID / IAM）」「コンプライアンス遵守」の最終責任は常に顧客に残ります。",
+      "optionExplanations": [
+        "不正解：誰が業務データにアクセスできるかの権限管理やアカウント棚卸しは顧客の責任です。",
+        "不正解：PaaS では OS/基盤パッチは Google ですが、アプリ設定や自社コードの安全性は顧客の責任です。",
+        "不正解：物理基盤の保護は Google であり、責任の向きが逆です。",
+        "正解：どのサービスモデルでもデータとアクセス方針・規制遵守の最終責任は顧客が保持します。"
+      ],
+      "relatedLessonId": "S5_L1"
+    },
+    {
+      "id": "S5_Q19",
+      "sectionId": "S5",
+      "topicTag": "5.1 監査（Auditing）",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "外部監査人から「過去 6 か月間に機密の顧客データへ誰が・いつ・どの IP からアクセスし、設定を変更したか」の改ざんされていない証跡を提出するよう求められました。認証・認可・監査のうち、この要求に直接対応する仕組みはどれですか？",
+      "options": [
+        "監査（Auditing）：Cloud Logging 等に記録される操作・アクセス監査ログの保全と検証",
+        "認証（Authentication）：ログイン画面でのパスワードと MFA / 2SV の確認",
+        "認可（Authorization）：IAM ロールによるデータ閲覧権限の割り当て",
+        "DDoS 防御：Cloud Armor によるエッジ層での大量リクエスト遮断"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanation": "「誰が・いつ・何をしたか」という履歴を記録し、事後検証やコンプライアンス証明に使えるようにする仕組みが「監査（Auditing）」です。認証（本人確認）や認可（権限制御）と並ぶアクセス統制の重要柱です。",
+      "optionExplanations": [
+        "正解：操作履歴の確実な記録と追跡可能性を提供する仕組みが監査（Auditing）です。",
+        "不正解：認証はアクセス時の本人確認であり、過去の操作証跡の記録そのものではありません。",
+        "不正解：認可は許可する操作範囲の事前制御です。",
+        "不正解：DDoS 防御は可用性を守る境界対策で、監査証跡の提供とは別領域です。"
+      ],
+      "relatedLessonId": "S5_L1"
+    },
+    {
+      "id": "S5_Q20",
+      "sectionId": "S5",
+      "topicTag": "5.2 SCC vs Google Security Operations",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "ある企業ではすでに Security Command Center（SCC）を導入してクラウド環境の設定ミスや脆弱性を事前修復しています。次の段階として、クラウド・オンプレミス・端末から発生する膨大なセキュリティ テレメトリを一元集約し、相関分析による脅威検出・ハンティング・インシデント自動対応を行える基盤を導入したいと考えています。最適な製品はどれですか？",
+      "options": [
+        "Certificate Manager",
+        "Google Security Operations",
+        "Looker",
+        "Dynamic Workload Scheduler"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanation": "SCC がクラウド資産の設定ミス・脆弱性・ポスチャーを「先回りで把握・修復」するツールであるのに対し、Google Security Operations は多様なテレメトリ／ログを統合して「脅威の検出・調査・迅速なインシデント対応」を担う統合 SecOps プラットフォームです。",
+      "optionExplanations": [
+        "不正解：Certificate Manager は TLS/SSL 証明書の自動発行・更新ツールです。",
+        "正解：膨大なセキュリティ ログの統合・脅威検出・調査・対応自動化を担うのが Google Security Operations です。",
+        "不正解：Looker はデータ分析・可視化を行う BI プラットフォームです。",
+        "不正解：Dynamic Workload Scheduler は GPU/TPU 等の計算ジョブを効率配分するスケジューラです。"
+      ],
+      "relatedLessonId": "S5_L2"
+    },
+    {
+      "id": "S5_Q21",
+      "sectionId": "S5",
+      "topicTag": "5.2 AI Protection",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "社内の複数部署で独自に生成 AI モデルの検証やエージェント開発が進んでおり、セキュリティ部門が「どのプロジェクトにどんな AI モデル・学習データ・エージェントが存在し、どんな設定リスクを抱えているか（シャドー AI）」を把握できていません。Security Command Center と統合され、AI 資産の発見と全層のリスク監視を支援する機能はどれですか？",
+      "options": [
+        "Cloud CDN",
+        "Cloud SQL",
+        "Cloud Interconnect",
+        "AI Protection"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "explanation": "AI Protection は Security Command Center（SCC）に統合された機能群であり、組織全体の AI 資産（モデル・データ・プラットフォーム・エージェント）の可視化、シャドー AI の把握、AI スタック全層の設定ミス・リスク検出と統制を支援します。",
+      "optionExplanations": [
+        "不正解：Cloud CDN は静的・動的コンテンツ配信を高速化するネットワーク サービスです。",
+        "不正解：Cloud SQL はマネージド リレーショナル データベースです。",
+        "不正解：Cloud Interconnect はオンプレミスと Google Cloud を結ぶ専用線です。",
+        "正解：AI 資産の可視化とインフラ〜エージェント全層のリスク管理を行うのが SCC の AI Protection です。"
+      ],
+      "relatedLessonId": "S5_L2"
+    },
+    {
+      "id": "S5_Q22",
+      "sectionId": "S5",
+      "topicTag": "5.2 Gemini in Google SecOps",
+      "difficulty": "EXAM",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "深刻なセキュリティ人材不足に直面する中堅企業の SOC では、若手アナリストが専用クエリ言語を習得しきれず、複雑なアラートの背景把握や脅威ハンティングに何時間もかかっています。Google Security Operations 上で「自然言語での調査」「ケースの自動要約」「対応プレイブック提案」を提供し調査を高速化できる機能はどれですか？",
+      "options": [
+        "Gemini in Google Security Operations",
+        "Cloud Billing レポート",
+        "Spot VM",
+        "Cloud Run functions"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanation": "Gemini in Google Security Operations は統合 SecOps プラットフォームに生成 AI を組み込み、自然言語クエリ生成、アラートの背景要約、初期トリアージ、対応手順の提案を行うことで、若手アナリストの即戦力化と MTTR 短縮を実現します。",
+      "optionExplanations": [
+        "正解：自然言語での脅威調査やケース要約・推奨アクション提示で SOC 生産性を劇的に高めます。",
+        "不正解：Cloud Billing レポートはクラウド利用料金の分析ツールです。",
+        "不正解：Spot VM は中断を許容できるバッチ処理向けの割引 VM です。",
+        "不正解：Cloud Run functions はイベント駆動型のサーバーレス関数サービスです。"
+      ],
+      "relatedLessonId": "S5_L2"
+    },
+    {
+      "id": "S5_Q23",
+      "sectionId": "S5",
+      "topicTag": "5.2 Model Armor vs Cloud Armor",
+      "difficulty": "EXAM",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "小売企業が公開 Web サイトで、DDoS 攻撃や SQL インジェクションを Cloud Armor で防御しています。新たに社内の製品検索に LLM（生成 AI）チャット機能を組み込んだため、「悪意あるプロンプトインジェクション」や「モデルの出力に顧客機密が混ざる事故」をリアルタイム検査して防ぐ専用ガードレールを追加したいと考えています。選ぶべき製品はどれですか？",
+      "options": [
+        "Cloud Armor のみで LLM の意味的なプロンプトインジェクションを全面代替する。",
+        "Cloud Interconnect に切り替えてすべての外部ユーザー通信を専用線化する。",
+        "Model Armor を追加し、LLM への入力プロンプトと生成応答をリアルタイム検査・保護する。",
+        "Cloud Logging のみを有効化し、不正なプロンプトや機密情報を含む応答を自動ブロックさせる。"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanation": "Cloud Armor は Web アプリや API への DDoS・SQLi/XSS などのネットワーク／WAF 脅威を防ぐエッジ防御です。一方、LLM 固有のプロンプトインジェクション・脱獄・機密情報漏えい・不適切出力を検査・遮断する AI 専用ガードレールが「Model Armor」です。",
+      "optionExplanations": [
+        "不正解：Cloud Armor はエッジ DDoS/WAF 防御向けであり、LLM の入出力セマンティクス検査には Model Armor が必要です。",
+        "不正解：不特定多数の一般顧客を専用線（Interconnect）で接続するのは現実的ではありません。",
+        "正解：Cloud Armor（Web 境界防御）と Model Armor（LLM 入出力保護）を組み合わせて多層防御を完成させます。",
+        "不正解：Cloud Logging は監査・調査用のログ記録サービスであり、悪意ある入出力を事前遮断するガードレール機能はありません。"
+      ],
+      "relatedLessonId": "S5_L2"
+    },
+    {
+      "id": "S5_Q24",
+      "sectionId": "S5",
+      "topicTag": "5.3 Cloud VPN vs Interconnect",
+      "difficulty": "BASIC",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "地方の営業支社が、オンプレミスの業務サーバーと Google Cloud の VPC を「専用回線の敷設工事や高コストな契約を待たずに」、既存のインターネット回線上で暗号化して手早く安全に接続したいと考えています。トラフィック量は中程度です。最も適切な接続サービスはどれですか？",
+      "options": [
+        "Cloud Interconnect",
+        "Cloud Armor",
+        "Cloud VPN",
+        "Sensitive Data Protection"
+      ],
+      "correctIndices": [
+        2
+      ],
+      "explanation": "Cloud VPN はパブリック インターネット上に IPsec 暗号化トンネルを構築して迅速かつ低コストにハイブリッド接続できるサービスです。一方、大容量・低遅延かつインターネットを経由しない安定接続が必要な本社データセンター等には Cloud Interconnect が向いています。",
+      "optionExplanations": [
+        "不正解：Cloud Interconnect は専用線による高帯域・低遅延接続であり、開通に時間やコストがかかるため小中規模の即時接続には過剰です。",
+        "不正解：Cloud Armor は DDoS/WAF 防御サービスで、拠点間トンネル接続ではありません。",
+        "正解：既存インターネットを活用して素早く暗号化接続を構築できる Cloud VPN が要件に最適です。",
+        "不正解：Sensitive Data Protection は PII の検出・マスキングを行うデータ保護サービスです。"
+      ],
+      "relatedLessonId": "S5_L3"
+    },
+    {
+      "id": "S5_Q25",
+      "sectionId": "S5",
+      "topicTag": "5.3 Cloud VPC とファイアウォール",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "EC 企業が Google Cloud 上で本番 Web 層・アプリ層・データベース層を運用しています。データベース層へのインターネット直接アクセスを完全に遮断し、アプリ層からの特定ポート通信だけを許可する論理的ネットワーク隔離を実現するために基本となる基盤はどれですか？",
+      "options": [
+        "Cloud VPC とファイアウォール ルール",
+        "Error Reporting",
+        "Looker",
+        "Compliance Resource Manager"
+      ],
+      "correctIndices": [
+        0
+      ],
+      "explanation": "Cloud VPC（Virtual Private Cloud）はソフトウェア定義の論理的に隔離されたプライベート ネットワークを提供し、ファイアウォール ルールと組み合わせることで層ごとの厳格な通信許可・遮断を実現できます。",
+      "optionExplanations": [
+        "正解：Cloud VPC によるプライベート隔離とファイアウォール ルールによる通信制限がネットワーク防御の基本です。",
+        "不正解：Error Reporting はアプリの例外やクラッシュをグループ化・通知するツールです。",
+        "不正解：Looker はデータ分析・可視化を行う BI プラットフォームです。",
+        "不正解：Compliance Resource Manager は第三者監査レポートの取得ポータルです。"
+      ],
+      "relatedLessonId": "S5_L3"
+    },
+    {
+      "id": "S5_Q26",
+      "sectionId": "S5",
+      "topicTag": "5.3 Certificate Manager",
+      "difficulty": "STANDARD",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "グローバルに 50 個以上のドメインと Web サービスを展開する企業で、担当者の更新忘れによる TLS/SSL 証明書の期限切れ障害が年に何度も起きています。証明書の発行・配置・更新ライフサイクルを自動化し、安全な通信（転送中の暗号化）と信頼性を維持できる Google Cloud サービスはどれですか？",
+      "options": [
+        "Confidential Computing",
+        "Cloud Profiler",
+        "Spot VM",
+        "Certificate Manager"
+      ],
+      "correctIndices": [
+        3
+      ],
+      "explanation": "Certificate Manager は多数の TLS/SSL 証明書を一元管理し、発行・プロビジョニング・自動更新を省力化することで、人的ミスによる証明書失効障害を防ぎ安全な HTTPS 通信を維持します。",
+      "optionExplanations": [
+        "不正解：Confidential Computing はメモリ上で使用中（演算中）のデータを保護する技術です。",
+        "不正解：Cloud Profiler は本番コードの CPU・メモリ消費分析ツールです。",
+        "不正解：Spot VM は中断を許容できるバッチ処理向けの割引 VM です。",
+        "正解：TLS 証明書の自動更新・一元管理に特化し失効事故を防げるのが Certificate Manager です。"
+      ],
+      "relatedLessonId": "S5_L3"
+    },
+    {
+      "id": "S5_Q27",
+      "sectionId": "S5",
+      "topicTag": "5.3 透明性レポートと信頼",
+      "difficulty": "EXAM",
+      "isMultiSelect": false,
+      "selectCount": 1,
+      "questionText": "国際的な法務・監査委員会がクラウド選定の最終審査で、「Google が各国政府や法執行機関から顧客データの開示要請をどの程度受け、どのように対応しているかの統計と方針」を確認したいと要求しました。この情報公開の取り組みを指す名称はどれですか？",
+      "options": [
+        "データ所在地（Data Residency）",
+        "透明性レポート（Transparency Report）",
+        "Model Armor",
+        "Four Golden Signals"
+      ],
+      "correctIndices": [
+        1
+      ],
+      "explanation": "Google は政府機関等からのユーザーデータ開示要求件数や方針・対応統計を定期的に「透明性レポート」として公表し、顧客や社会に対する高い説明責任と信頼性を維持しています。",
+      "optionExplanations": [
+        "不正解：データ所在地はデータの保存・処理リージョンを制御する仕組みです。",
+        "正解：政府からのデータ開示要請の件数・傾向・対応方針を公開するのが透明性レポートです。",
+        "不正解：Model Armor は LLM 入出力の検査・防御サービスです。",
+        "不正解：Four Golden Signals は SRE のシステム健全性監視指標です。"
+      ],
+      "relatedLessonId": "S5_L3"
+    },
+    {
+      "id": "S5_Q28",
+      "sectionId": "S5",
+      "topicTag": "5.2 脅威インテリジェンスとポスチャー",
+      "difficulty": "EXAM",
+      "isMultiSelect": true,
+      "selectCount": 2,
+      "questionText": "重要インフラ事業者が、新たな国家規模の標的型攻撃や安全でないサードパーティ連携を悪用した侵害リスクに備え、「①攻撃者の最新手口を先回りで把握する仕組み」と「②自社のクラウド設定ミスや脆弱性を侵害前に検出・修復する仕組み」を導入したいと考えています。最適な組み合わせはどれですか？（2つ選択）",
+      "options": [
+        "Google Threat Intelligence を活用し、Google・Mandiant・VirusTotal を統合した最新の脅威インテリジェンスを得る。",
+        "設定ミスの検知は年 1 回の手動チェックだけに限定し、継続的な監視ツールを導入しない。",
+        "Cloud Billing レポートだけを使ってサードパーティ製マルウェアを駆除する。",
+        "Security Command Center（SCC）を活用し、クラウド資産の設定ミス・脆弱性・攻撃経路を継続的に発見・修復する。",
+        "外部ベンダーとの API 接続をすべて未認証のまま公開して運用を簡素化する。"
+      ],
+      "correctIndices": [
+        0,
+        3
+      ],
+      "explanation": "最新の脅威動向と侵害指標を把握する「Google Threat Intelligence」と、自社環境の設定ミスや脆弱性を継続監視・優先順位付けする「Security Command Center（SCC）」を両輪で運用することで、攻撃者の一歩先を行く防御体制が整います。",
+      "optionExplanations": [
+        "正解：Google＋Mandiant＋VirusTotal の統合情報により、高度な攻撃動向への先手防御が可能になります。",
+        "不正解：クラウド環境は日々変化するため、年 1 回の手動確認では設定ミスを見逃します。",
+        "不正解：Cloud Billing レポートは課金可視化ツールであり、脅威検出や駆除はできません。",
+        "正解：SCC が設定ミス・既知脆弱性・攻撃経路を先回りで可視化し、修復の優先順位付けを支援します。",
+        "不正解：未認証の外部公開はサードパーティ経由の侵害リスクを極大化します。"
+      ],
+      "relatedLessonId": "S5_L2"
+    },
+    {
+      "id": "S5_Q29",
+      "sectionId": "S5",
+      "topicTag": "5.3 暗号化と PII 保護",
+      "difficulty": "STANDARD",
+      "isMultiSelect": true,
+      "selectCount": 2,
+      "questionText": "デジタル医療プラットフォーム企業が、問診票データ（氏名・電話番号・保険番号などの PII を含む）をクラウドへ保存したうえで、匿名化して統計分析に活用したいと考えています。データ保護の原則と Google Cloud の仕組みとして正しい組み合わせはどれですか？（2つ選択）",
+      "options": [
+        "保存時および転送中の暗号化はデフォルトで無効のため、顧客が手動で全面停止したまま運用する。",
+        "問診票データ分析を高速化するため、全患者の氏名と保険番号を公開 Web ストレージへ匿名なしで配置する。",
+        "Google Cloud は保存時（at rest）と転送中（in transit）をデフォルトで暗号化し、演算中も保護したい場合は Confidential Computing を追加活用できる。",
+        "すべてのデータを単一アカウントの平文スプレッドシートでメール添付して各部門へ配布する。",
+        "Sensitive Data Protection を活用し、問診票テキスト内の PII を自動検出・マスキング／匿名化してから分析基盤へ流す。"
+      ],
+      "correctIndices": [
+        2,
+        4
+      ],
+      "explanation": "Google Cloud は保存時・転送中のデフォルト暗号化（加えて演算中保護の Confidential Computing）という強固な基盤を提供します。さらに Sensitive Data Protection を組み合わせれば、分析・AI 投入前に PII を自動発見してマスキング／匿名化でき、漏えいリスクと規制違反を大幅に減らせます。",
+      "optionExplanations": [
+        "不正解：Google Cloud は保存時と転送中のデータをデフォルトで暗号化しており、無効運用は不適切です。",
+        "不正解：PII の無防備な一般公開は重大な個人情報漏えい事件となります。",
+        "正解：3 状態（保存時・転送中＋必要に応じ使用中の Confidential Computing）の暗号化が多層保護の核です。",
+        "不正解：平文ファイルのメール添付配布は DLP 違反と漏えいの典型原因です。",
+        "正解：Sensitive Data Protection（旧 Cloud DLP）で PII を自動検出・伏せ字化／匿名化すれば安全にデータ活用できます。"
+      ],
+      "relatedLessonId": "S5_L3"
+    },
+    {
+      "id": "S5_Q30",
+      "sectionId": "S5",
+      "topicTag": "5.3 データ所在地とデジタル主権",
+      "difficulty": "EXAM",
+      "isMultiSelect": true,
+      "selectCount": 2,
+      "questionText": "欧州の自治体・金融機関が、クラウド導入にあたって次の 2 つの要件を厳密に区別・達成しようとしています。適切な理解と対応策の組み合わせはどれですか？（2つ選択）\n・要件A：住民・顧客データの保管および処理リージョンを国内／特定地域内に限定する。\n・要件B：データだけでなく運用・アクセス・ソフトウェアの統制権を保持して現地法を満たし、第三者監査の証明を規制当局へ提出できるようにする。",
+      "options": [
+        "要件A と要件B は全く同じ概念なので、保管リージョンさえ選べば暗号化鍵や監査レポートの確認は一切不要になる。",
+        "要件A は「データ所在地（Data Residency）」要件であり、指定した国・リージョン内での保管・処理制御によって対応する。",
+        "コンプライアンス リソース マネージャーはゲーム配信専用の CDN サービスであり監査には使えない。",
+        "現地規制を満たすためには第三者監査の受審を拒否し、全データの保管先を非公開にすべきである。",
+        "要件B は「デジタル主権（Digital Sovereignty）」要件であり、適切な主権制御ソリューションとコンプライアンス リソース マネージャーの第三者監査レポートを活用して対応する。"
+      ],
+      "correctIndices": [
+        1,
+        4
+      ],
+      "explanation": "「データ所在地（Data Residency）」はデータの地理的な保存・処理場所の制限に焦点を当てます。一方「デジタル主権（Digital Sovereignty）」はそれに加えて、データ・運用・ソフトウェアに対する自立した統制権と現地法遵守を含み、監査証跡はコンプライアンス リソース マネージャーで効率的に取得できます。",
+      "optionExplanations": [
+        "不正解：所在地（場所）だけでは運用アクセスや鍵管理・法的統制といった主権要件を満たせません。",
+        "正解：データの物理・地理的保管／処理場所を制御する要件がデータ所在地です。",
+        "不正解：コンプライアンス リソース マネージャーは ISO/SOC 等の監査証明やコンプライアンス資料を入手する専用機能です。",
+        "不正解：監査の拒否や非公開化は規制産業での信頼・遵守要件に反します。",
+        "正解：統制権と法遵守を含むデジタル主権への対応と、第三者監査レポートの提示が要件 B を満たします。"
+      ],
+      "relatedLessonId": "S5_L3"
+    }
+  ]
+}
