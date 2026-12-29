@@ -11,6 +11,22 @@ Jetpack Compose / Material 3 / Kotlin / DataStore Preferences で構築し、`co
 
 ---
 
+## APK ダウンロード（Android 実機インストール）
+
+[![Download APK](https://img.shields.io/badge/Download_APK-Latest_Release-1A73E8?style=for-the-badge&logo=android&logoColor=white)](https://github.com/kenken123454321/cdl-exam-prep-android/releases/latest/download/cdl-exam-prep.apk)
+
+- **最新 APK 直接ダウンロード**: [cdl-exam-prep.apk（GitHub Releases 最新版）](https://github.com/kenken123454321/cdl-exam-prep-android/releases/latest/download/cdl-exam-prep.apk)
+- **リリース一覧・SHA-256 チェックサム**: [Releases ページ](https://github.com/kenken123454321/cdl-exam-prep-android/releases/latest)
+
+### Android 実機へのインストール手順（Android 8.0 / API 26 以上）
+1. 上の **Download APK**（または直接ダウンロードリンク）から `cdl-exam-prep.apk` を Android 端末へダウンロードします。
+2. ダウンロードした APK ファイルをタップしてインストールを開始します。
+3. 「この提供元からのアプリを許可」などの確認が出た場合は、ブラウザまたはファイル管理アプリのインストール権限を一時的に許可して完了します。
+
+> **補足**: 配布している `cdl-exam-prep.apk` はデバッグ署名済みのため、そのまま実機へインストール可能です（完全オフライン動作）。Google Play 等へ公開する場合は、ご自身のキーストアで Release ビルド（R8最適化済み）に署名してください。
+
+---
+
 ## アーキテクチャ
 
 単方向データフロー（UDF）に基づく MVVM + Repository 構成です。すべての教材・問題データは APK 内 JSON アセットから読み込み、学習履歴・設定・中断セッションは `DataStore Preferences` で端末ローカルに永続化します。
